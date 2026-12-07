@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75 86" width="150" height="172">
+  <defs>
+    <filter id="glitter" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".25" result="shadow"/>
+      <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="3" seed="31" result="noise"/>
+      <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"/>
+      <feComponentTransfer in="alphaNoise" result="dots"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feComposite in="dots" in2="SourceGraphic" operator="in" result="dotsInside"/>
+      <feFlood flood-color="#FF7A00"/>
+      <feComposite in2="dotsInside" operator="in" result="glitter"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="glitter"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="37.5" cy="6" rx="4.5" ry="4" fill="none" stroke="#ececec" stroke-width="2"/>
+  <rect x="26" y="7" width="23" height="10" rx="2" fill="#ececec"/>
+  <path d="M37.5 14L46.9 37.1L71.7 38.9L52.7 54.9L58.7 79.1L37.5 66L16.3 79.1L22.3 54.9L3.3 38.9L28.1 37.1Z" fill="#FFE1C4" filter="url(#glitter)"/>
+  <text x="37.5" y="53" text-anchor="middle" dominant-baseline="central" font-family="komu-a, Arial Narrow, sans-serif" font-size="22" letter-spacing="1">5</text>
+</svg>

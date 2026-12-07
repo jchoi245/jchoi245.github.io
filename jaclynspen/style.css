@@ -1,0 +1,272 @@
+/* ================================================================
+   HOW CSS WORKS
+   Every rule has the same shape:
+
+     selector {
+       property: value;
+     }
+
+   selector  = WHICH things to style
+               a tag name (a), an id (#name) or a class (.name)
+   property  = WHAT to change (color, size, position...)
+   value     = what to change it TO
+   Every line ends with a semicolon ;
+   The whole rule sits inside curly braces { }
+   Comments like this one are notes. The browser ignores them.
+   ================================================================ */
+
+
+/* ================================================================
+   RESET
+   Browsers add their own invisible spacing around headings,
+   paragraphs and the page edges. That spacing gets in the way when
+   you place things exactly, so this rule removes it.
+   ================================================================ */
+
+/* * means "every element on the page" */
+* {
+  margin: 0;                /* margin = space OUTSIDE an element's edge. Remove it. */
+  padding: 0;               /* padding = space INSIDE an element's edge. Remove it. */
+  box-sizing: border-box;   /* makes width and height include the padding and border,
+                               so a 100px-wide box is really 100px wide. This makes
+                               sizes easier to predict. */
+}
+
+
+/* ================================================================
+   PAGE
+   The <body> is the whole visible page, behind everything else.
+   ================================================================ */
+body {
+  background: #f268a0;   /* the pink background. #f268a0 is a hex color code:
+                            # then 6 characters for the amounts of red, green
+                            and blue. */
+  color: #0a0a0a;        /* default text color: almost black. Elements inside
+                            the body inherit this unless they set their own. */
+  overflow: hidden;      /* if anything goes past the edge of the window, hide it
+                            instead of showing scrollbars */
+}
+
+
+/* ================================================================
+   LINKS
+   Browsers make links blue and underlined by default.
+   This rule removes that for EVERY link (a = every <a> tag).
+   ================================================================ */
+a {
+  color: inherit;          /* "inherit" = use the same color as the parent element,
+                              so links match the text around them */
+  text-decoration: none;   /* remove the underline */
+}
+
+
+/* ================================================================
+   STAGE
+   The one box that holds everything (<div id="stage"> in the HTML).
+   The page is designed at a fixed 1512 x 982 pixels.
+   style.js shrinks this box to fit any window.
+   # means "the element with this id"
+   ================================================================ */
+#stage {
+  position: absolute;     /* take it out of the normal page flow and place it
+                             exactly with left and top */
+  left: 50%;              /* put its top-left corner halfway across the window... */
+  top: 50%;               /* ...and halfway down. JS then pulls it back by half its
+                             own size, which centers it. */
+  width: 1512px;          /* the size the page was designed at */
+  height: 982px;
+  overflow: hidden;       /* cut off anything that sticks out past the stage,
+                             like the bottom of the big bag image */
+  transform-origin: 0 0;  /* when JS shrinks the stage, shrink it toward the
+                             top-left corner (0 0) instead of the center.
+                             This keeps the centering math simple. */
+}
+
+
+/* ================================================================
+   TITLE: "find jaclyn's pen"
+   ================================================================ */
+#hero-title {
+  position: absolute;       /* place it exactly. Because it is inside #stage,
+                               left and top measure from the STAGE's corner,
+                               not the window's. */
+  z-index: 1;               /* stacking order: higher numbers sit in front.
+                               1 puts the title in front of the bag
+                               (which has no z-index, so it counts as lower). */
+  left: 42px;               /* 42 pixels from the stage's left edge */
+  top: 146px;               /* 146 pixels from the stage's top edge */
+  transform: rotate(7deg);  /* tilt 7 degrees. Positive = clockwise. */
+  font-family: 'Arimo', sans-serif;   /* use Arimo (loaded from Google Fonts).
+                                         If it fails, use any sans-serif font.
+                                         The quotes are there because it is a
+                                         font name. */
+  font-weight: 700;         /* thickness: 100 = very thin, 400 = normal, 700 = bold */
+  font-size: 200px;         /* very big letters */
+  line-height: 0.96;        /* space between the 3 lines. 1 = normal, so 0.96 pulls
+                               them slightly closer together. It has no "px"
+                               because it means "0.96 times the font size". */
+  letter-spacing: -12px;    /* negative pulls the letters closer together,
+                               for a tight, bold look */
+}
+
+
+/* ================================================================
+   BAG IMAGE
+   ================================================================ */
+#hero-bag {
+  position: absolute;
+  left: -25px;     /* a negative number pushes it slightly past the left edge */
+  top: 100px;
+  width: 1556px;   /* wider than the stage on purpose, so the bag fills the
+                      page and gets cut off at the bottom. Only width is set,
+                      so the height adjusts by itself and the image is not
+                      stretched. */
+}
+
+
+/* ================================================================
+   "CLICK BAG" TEXT
+   ================================================================ */
+#click-bag-text {
+  position: absolute;
+  z-index: 1;                 /* in front of the bag, so it isn't hidden behind it */
+  left: 996px;                /* on the right side of the bag */
+  top: 775px;
+  transform: rotate(-20deg);  /* negative = tilt counter-clockwise */
+  font-family: 'Archivo', sans-serif;
+  font-weight: 100;           /* the thinnest weight */
+  font-size: 64px;
+  letter-spacing: -1.9px;     /* slightly tighter letters */
+  color: white;               /* white so it stands out on the dark bag. This
+                                 overrides the "color: inherit" from the a rule,
+                                 because an id is more specific (see SPECIFICITY
+                                 at the bottom). */
+}
+
+
+/* ================================================================
+   "CREDITS" LINK (top-right corner)
+   ================================================================ */
+#credits-link {
+  position: absolute;
+  z-index: 1;
+  right: 40px;                   /* right: measures from the RIGHT edge instead
+                                    of the left. Useful for corners. */
+  top: 40px;
+  font-family: 'VT323', monospace;   /* the pixel font. "monospace" (every
+                                        letter the same width) is the backup. */
+  font-size: 30px;
+  letter-spacing: 0.6px;         /* positive spreads the letters slightly apart */
+  text-transform: uppercase;     /* SHOW it in capitals, even though the HTML
+                                    says "credits" in lowercase */
+  text-decoration: underline;    /* add the underline back. The a rule removed
+                                    it, but this id rule is more specific,
+                                    so it wins. */
+  transition: translate 0.2s ease-out;   /* when "translate" changes (on hover),
+                                            glide over 0.2 seconds instead of
+                                            jumping. ease-out = start fast,
+                                            end slow. */
+}
+
+/* :hover = only WHILE the mouse is over the element.
+   When the mouse leaves, this rule stops applying,
+   and the link glides back down. */
+#credits-link:hover {
+  translate: 0 -3px;   /* move it 0 sideways and 3px UP (negative = up) */
+}
+
+
+/* ================================================================
+   INSTRUCTIONS: "rummage through the bag and find the pen"
+   ================================================================ */
+#hero-instructions {
+  position: absolute;
+  left: 82px;                    /* bottom-left area */
+  top: 877px;
+  transform: rotate(4deg);       /* slight clockwise tilt */
+  font-family: 'VT323', monospace;
+  font-size: 32px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  animation-delay: 0.2s;         /* wait 0.2 seconds before playing the rise
+                                    animation, so the instructions come in just
+                                    AFTER the title */
+}
+
+
+/* ================================================================
+   RISE ANIMATION
+   Used by anything with class="rise" (the title and instructions).
+   It fades in and slides up when the page opens.
+   ================================================================ */
+
+/* @keyframes describes an animation and gives it a name ("rise").
+   "from" is how it STARTS. Because there is no "to",
+   it ends at the element's normal look. */
+@keyframes rise {
+  from {
+    opacity: 0;          /* start invisible (0 = invisible, 1 = fully visible) */
+    translate: 0 28px;   /* start 28px lower than normal (positive = down) */
+  }
+}
+
+/* . means a CLASS. A class can be used on many elements,
+   so both the title and the instructions get this. */
+.rise {
+  animation: rise 0.6s ease-out backwards;
+  /* rise      = which @keyframes animation to play
+     0.6s      = how long it takes (0.6 seconds)
+     ease-out  = starts fast, slows down at the end
+     backwards = during an animation-delay, show the "from" look
+                 (invisible). Without it, the instructions would appear,
+                 vanish, and then rise in. */
+}
+
+/* Note: "translate" moves things, and "transform: rotate" tilts them.
+   They are separate properties, so the animation can move the title
+   while it stays tilted. */
+
+
+/* ================================================================
+   SHAKE ANIMATION
+   style.js adds class="shaking" to the bag while the mouse moves
+   over it, and removes the class when the mouse stops.
+   JS decides WHEN to shake. CSS decides HOW it shakes.
+   ================================================================ */
+
+/* Percentages are moments in the animation:
+   0% = start, 50% = halfway, 100% = end.
+   0% and 100% aren't listed, so the bag starts and ends
+   at its normal spot. */
+@keyframes jitter {
+  25%  { translate: 2px -2px; }   /* right 2px, up 2px */
+  50%  { translate: -2px 2px; }   /* left 2px, down 2px */
+  75%  { translate: 1px 2px; }    /* right 1px, down 2px */
+}
+
+/* #hero-bag.shaking (NO space between) = the element with id "hero-bag"
+   AND the class "shaking", at the same time. This rule only applies
+   while JS has added the class. */
+#hero-bag.shaking {
+  animation: jitter 0.16s linear infinite;
+  /* jitter   = which animation
+     0.16s    = very fast, so it looks like a shake
+     linear   = the same speed the whole time (no easing)
+     infinite = repeat forever, until JS removes the class */
+}
+
+
+/* ================================================================
+   SPECIFICITY (why some rules beat others)
+   When two rules set the same property on the same element,
+   the MORE SPECIFIC selector wins:
+
+     tag name  (a)          weakest
+     class     (.rise)      stronger
+     id        (#hero-bag)  strongest
+
+   Example: the "a" rule says text-decoration: none, but
+   #credits-link says underline. The id is more specific,
+   so "credits" is underlined.
+   If two rules are equally specific, the one LOWER in the file wins.
+   ================================================================ */

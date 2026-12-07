@@ -1,0 +1,156 @@
+<!-- ============================================================
+     DOCTYPE
+     Tells the browser "this is a modern HTML5 page."
+     It always goes on the very first line. It is not a tag,
+     so it has no closing partner.
+     ============================================================ -->
+<!doctype html>
+
+<!-- <html> wraps the ENTIRE page. Everything goes inside it.
+     lang="en" says the page is in English. Screen readers use this
+     to pronounce words correctly, and search engines use it too. -->
+<html lang="en">
+
+<!-- ============================================================
+     HEAD
+     Information ABOUT the page. Nothing in here appears on the
+     page itself. It sets things up: the tab title, fonts, CSS.
+     ============================================================ -->
+<head>
+
+  <!-- charset="utf-8" tells the browser which set of characters to use.
+       UTF-8 includes almost every character in every language, plus
+       symbols like the curly apostrophe in "jaclyn’s".
+       Without it, special characters can show up as strange symbols. -->
+  <meta charset="utf-8">
+
+  <!-- The text shown on the browser TAB (and in bookmarks).
+       It does not appear on the page itself. -->
+  <title>Find Jaclyn’s Pen</title>
+
+  <!-- FONTS
+       This loads three fonts from Google Fonts over the internet,
+       so nothing needs to be downloaded or installed.
+       Each "family=" part in the address is one font, joined by "&":
+         Arimo, weight 700 (bold)       used for the big title
+         Archivo, weights 100 and 300   used for "click bag"
+         VT323                          the pixel font for small text
+       display=swap shows a backup font while the real one loads,
+       so the text never stays invisible.
+       rel="stylesheet" tells the browser this file is CSS. -->
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Archivo:wght@100;300&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- MY CSS FILE
+       Connects style.css, which controls how everything LOOKS.
+       href is the file's location. Because it is only a file name,
+       the browser looks in the same folder as this HTML file.
+       It comes AFTER the fonts link, so the fonts are already
+       available when my CSS asks for them. -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<!-- End of head. Everything below is what visitors actually see. -->
+
+
+<!-- ============================================================
+     BODY
+     Everything visible on the page goes in here.
+     ============================================================ -->
+<body>
+
+  <!-- THE STAGE
+       <div> is an invisible box used to group things together.
+       id="stage" gives it a unique name, so CSS and JS can find it.
+       (An id can only be used ONCE per page.)
+
+       Why everything is inside one box:
+       The page is designed at one fixed size: 1512 x 982 pixels.
+       style.js measures the browser window and SHRINKS this whole box
+       to fit, like resizing one picture instead of every piece.
+       In style.css, the positions of the title, bag and text
+       (left: and top:) are measured from this box's top-left corner,
+       not from the window's. -->
+  <div id="stage">
+
+    <!-- THE TITLE
+         <h1> is the main heading, the most important text on the page.
+         Each page should have only one <h1>.
+         id="hero-title" is its unique name. "hero" is a common
+         web-design word for the big first thing you see on a page.
+         class="rise" gives it the rise animation from style.css
+         (fade in and slide up when the page opens).
+         A class CAN be used many times, and the instructions below
+         use it too. An element can have both an id and a class.
+         <br> is a line break, which splits the title into 3 lines.
+         <br> has no closing tag because nothing goes inside it.
+         ’ is a curly apostrophe (Option + Shift + ] on a Mac),
+         which looks better than a straight one. -->
+    <h1 id="hero-title" class="rise">find<br>jaclyn’s<br>pen</h1>
+
+    <!-- THE BAG (a picture that is also a link)
+         <a href="bag.html"> is a link to the bag page.
+         Putting the <img> INSIDE the <a> (this is called nesting)
+         makes the whole picture clickable.
+
+         <img> shows an image. It has no closing tag.
+           src = where the image file is.
+                 "assets/hero-bag.png" means "go into the assets folder,
+                 then find hero-bag.png." It is case-sensitive, so
+                 Hero-Bag.png would NOT be found.
+           alt = a text description of the image.
+                 Screen readers read it aloud for blind visitors, and it
+                 shows up if the image fails to load.
+                 This one needs text because the image IS the link.
+                 Without alt, a screen reader could not say where the
+                 link goes.
+           id="hero-bag" lets CSS position and size it, and lets JS
+                 find it to make it shake. -->
+    <a href="bag.html"><img id="hero-bag" src="assets/hero-bag.png" alt="Open the bag"></a>
+
+    <!-- "CLICK BAG" TEXT
+         Another link to the same bag page, so visitors know what to do.
+         id="click-bag-text" lets CSS make it white and thin, place it
+         next to the bag, and tilt it. -->
+    <a id="click-bag-text" href="bag.html">click bag</a>
+
+    <!-- "CREDITS" LINK
+         Goes to the credits page (fonts, sounds and songs used).
+         id="credits-link" lets CSS put it in the top-right corner,
+         make it pixel font and uppercase, underline it, and nudge it
+         up on hover. -->
+    <a id="credits-link" href="credits.html">credits</a>
+
+    <!-- INSTRUCTIONS
+         <p> is a paragraph of text.
+         id="hero-instructions" lets CSS place it bottom-left, use the
+         pixel font, make it uppercase, and tilt it.
+         class="rise" gives it the same rise animation as the title.
+         (In CSS it has a 0.2 second delay, so it rises just AFTER the title.)
+         I typed it in lowercase. CSS shows it in CAPITALS with
+         text-transform: uppercase. -->
+    <p id="hero-instructions" class="rise">rummage through the bag<br>and find the pen</p>
+
+  </div>
+  <!-- End of the stage box. -->
+
+
+  <!-- MY JAVASCRIPT FILE
+       Connects style.js, which makes the page DO things:
+         1. plays a click sound when any link is clicked
+         2. shakes the bag when the mouse moves over it
+         3. shrinks the stage to fit the window
+
+       Why it is at the BOTTOM of the body:
+       The browser reads HTML from top to bottom. My JS looks for
+       elements like #stage and #hero-bag. If the script ran at the top,
+       those elements would not exist yet, and the JS would fail.
+       At the bottom, everything has already loaded.
+
+       <script> always needs a closing </script>, even when it is empty. -->
+  <script src="style.js"></script>
+
+</body>
+<!-- End of the visible page. -->
+
+</html>
+<!-- End of the whole document. -->
