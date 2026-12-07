@@ -2,11 +2,11 @@ body {
     margin: 0;
     background: #4242a0;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: futura, sans-serif;
 }
 
 button {
-    font-family: Arial, sans-serif;
+    font-family: futura, sans-serif;
 }
 
 h1, h2, .tile {
@@ -44,7 +44,7 @@ header {
 }
 
 header p {
-    font-size: 1.2vw;
+    font-size: 1.5vw;
     margin-bottom: 0;
 }
 
