@@ -1,18 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75 86" width="150" height="172">
+  <title>gingerbread house</title>
   <defs>
-    <filter id="glitter" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+    <filter id="N" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
       <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".25" result="shadow"/>
-      <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="3" seed="45" result="noise"/>
+      <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="3" seed="157" result="noise"/>
       <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"/>
       <feComponentTransfer in="alphaNoise" result="dots"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
       <feComposite in="dots" in2="SourceGraphic" operator="in" result="dotsInside"/>
-      <feFlood flood-color="#E0001B"/>
+      <feFlood flood-color="#8A4B1F"/>
+      <feComposite in2="dotsInside" operator="in" result="glitter"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="glitter"/></feMerge>
+    </filter>
+    <filter id="W" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".25" result="shadow"/>
+      <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="3" seed="158" result="noise"/>
+      <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"/>
+      <feComponentTransfer in="alphaNoise" result="dots"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feComposite in="dots" in2="SourceGraphic" operator="in" result="dotsInside"/>
+      <feFlood flood-color="#7D90D0"/>
       <feComposite in2="dotsInside" operator="in" result="glitter"/>
       <feMerge><feMergeNode in="shadow"/><feMergeNode in="glitter"/></feMerge>
     </filter>
   </defs>
-  <ellipse cx="37.5" cy="6" rx="4.5" ry="4" fill="none" stroke="#ececec" stroke-width="2"/>
-  <rect x="26" y="7" width="23" height="10" rx="2" fill="#ececec"/>
-  <path d="M37.5 85C20 66 6 56 6 40C6 23 20 12 37.5 12C55 12 69 23 69 40C69 56 55 66 37.5 85Z" fill="#FFD0D0" filter="url(#glitter)"/>
-  <text x="37.5" y="42" text-anchor="middle" dominant-baseline="central" font-family="komu-a, Arial Narrow, sans-serif" font-size="36" letter-spacing="1">23</text>
+  <ellipse cx="37.5" cy="6" rx="4.5" ry="4" fill="none" stroke="#D9A400" stroke-width="2"/>
+  <rect x="26" y="7" width="23" height="10" rx="2" fill="#D9A400"/>
+  <g fill="#D9A273" filter="url(#N)"><path d="M37.5 22L63 46V83H12V46Z" /><rect x="51" y="22" width="8" height="16" rx="0" /></g>
+  <g fill="#FFFFFF" filter="url(#W)"><path d="M37.5 15L73 46L66 53L37.5 28L9 53L2 46Z" /></g>
+  <g fill="#6B3410"><rect x="31" y="60" width="13" height="23" rx="6" /></g>
+  <g fill="#FFC400"><rect x="17" y="55" width="9" height="10" rx="1" /><rect x="49" y="55" width="9" height="10" rx="1" /></g>
+  <g fill="#E0001B"><circle cx="13" cy="42" r="3" /><circle cx="37.5" cy="21" r="3" /><circle cx="62" cy="42" r="3" /></g>
+  <g fill="#1FA83F"><circle cx="25" cy="32" r="3" /><circle cx="50" cy="32" r="3" /></g>
+  <g fill="#FF22CF"><circle cx="37.5" cy="45" r="5" /></g>
+  <path d="M12 82H63" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

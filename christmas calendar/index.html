@@ -6,35 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Christmas Calendar</title>
-    <link rel="stylesheet" href="https://use.typekit.net/hjp4upt.css">
+    <!-- pixel font from adobe fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/hjp4upt.css">
 </head>
 
 <body>
     <div class="page">
 
+        <!-- title and instructions -->
         <header>
             <h1>25 days challenge<br>until Christmas</h1>
-            <p>Do each day’s challenge, then hang the ornament on the tree!</p>
         </header>
 
+        <!-- the 25 days get added here in script.js -->
         <div id="calendar"></div>
 
-             <div class="right">
-            <div id="tree">
-    <img src="assets/tree.svg" alt="Christmas tree">
-</div>
-                <button id="capture-tree">Capture tree</button>
+        <!-- challenge for the day user click -->
+        <div class="challenge">
+            <h2 id="day">&nbsp;</h2> <!-- blank until a day is clicked -->
+            <button id="done">Mark as done</button>
+            <p id="task">Choose a day and complete the challenge.</p>
+        </div>
 
-            <div class="challenge">
-                <h2 id="day">Day 1</h2>
-                <p id="task">Choose a day to begin.</p>
-                <button id="done">Mark as done</button>
+        <!-- tree and its buttons -->
+        <div class="right">
+            <!-- p5 puts the canvas in here -->
+            <div id="tree"></div>
+            <div class="tools">
+                <p>Decorate the tree using unlocked ornaments.</p>
+                <button id="clear-tree">Clear</button>
+                <button id="capture-tree">Capture tree</button>
             </div>
         </div>
 
     </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- p5 has to load before my script -->
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.0/lib/p5.min.js"></script>
 <script src="script.js"></script>
 
 </body>

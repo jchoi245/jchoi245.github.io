@@ -1,3 +1,5 @@
+// ---------- challenges ----------
+
 // daily challenges
 var challenges = [
     "Make a cup of hot chocolate.",
@@ -27,164 +29,122 @@ var challenges = [
     "Celebrate Christmas and appreciate the little things."
 ];
 
-
-// get elements from html
-var calendar = document.querySelector("#calendar");
-var doneButton = document.querySelector("#done");
-var tree = document.querySelector("#tree");
-var captureButton = document.querySelector("#capture-tree");
-
-
 // make 25 calendar buttons
-for (var n = 1; n <= 25; n++) {
+var calendar = document.querySelector("#calendar");
 
+for (var n = 1; n <= 25; n++) {
     var button = document.createElement("button");
     button.className = "tile";
     button.textContent = n;
     calendar.appendChild(button);
+    button.addEventListener("click", chooseDay);
+}
 
+// when a day is clicked
+function chooseDay() {
+    // remove old outline
+    var oldTile = document.querySelector(".selected");
+    if (oldTile) {
+        oldTile.classList.remove("selected");
+    }
+    // add outline to clicked button
+    this.classList.add("selected");
 
-    // when a day is clicked
-    button.addEventListener("click", function() {
-
-        document.querySelector("#day").textContent = "Day " + this.textContent;
-        document.querySelector("#task").textContent = challenges[this.textContent - 1];
-
-        // remove old outline
-        var buttons = document.querySelectorAll(".tile");
-
-        buttons.forEach(function(b) {
-            b.classList.remove("selected");
-        });
-
-        // add outline to clicked button
-        this.classList.add("selected");
-
-        if (this.classList.contains("completed")) {
-            doneButton.textContent = "Undo";
-        } else {
-            doneButton.textContent = "Mark as done";
-        }
-    });
-
-
-    // when dragging starts
-    button.addEventListener("dragstart", function(e) {
-        this.style.outline = "none";
-        e.dataTransfer.setData("text/plain", this.textContent);
-    });
-
-
-    // bring back outline after dragging
-    button.addEventListener("dragend", function() {
-        this.style.outline = "";
-    });
-
+    // show the day and its challenge
+    document.querySelector("#day").textContent = "Day " + this.textContent;
+    document.querySelector("#task").textContent = challenges[this.textContent - 1];
+    pickUpOrnament(this);
 }
 
 
+// ---------- mark as done ----------
+
+var doneButton = document.querySelector("#done");
+
 // when mark as done or undo is clicked
 doneButton.addEventListener("click", function() {
-
-    var selectedButton = document.querySelector(".selected");
-
-    if (selectedButton) {
-
-        selectedButton.classList.toggle("completed");
-
-        // remove ornament if undone
-        if (!selectedButton.classList.contains("completed")) {
-
-            var number = selectedButton.textContent.padStart(2, "0");
-            var ornament = document.querySelector("#ornament-" + number);
-
-            if (ornament) {
-                ornament.remove();
-            }
-
-            selectedButton.classList.remove("hung");
-        }
-
-        // only completed ones can be dragged
-        selectedButton.draggable = selectedButton.classList.contains("completed");
-
-        if (selectedButton.classList.contains("completed")) {
-            doneButton.textContent = "Undo";
-        } else {
-            doneButton.textContent = "Mark as done";
-        }
-
+    var tile = document.querySelector(".selected");
+    if (tile) {
+        tile.classList.toggle("completed");
+        pickUpOrnament(tile);
     }
-
 });
 
-
-// allow ornaments to be dropped
-tree.addEventListener("dragover", function(e) {
-    e.preventDefault();
-});
-
-
-// when ornament is dropped on tree
-tree.addEventListener("drop", function(e) {
-
-    e.preventDefault();
-
-    var number = e.dataTransfer.getData("text/plain");
-    number = number.padStart(2, "0");
-
-    // remove old ornament if already on tree
-    var existing = document.querySelector("#ornament-" + number);
-
-    if (existing) {
-        existing.remove();
+// a completed day gives you its ornament
+function pickUpOrnament(tile) {
+    if (tile.classList.contains("completed")) {
+        ornament = ornaments[tile.textContent - 1];
+        doneButton.textContent = "Undo";
+    } else {
+        ornament = null;
+        doneButton.textContent = "Mark as done";
     }
+}
 
-    // make ornament image
-    var ornament = document.createElement("img");
-    ornament.src = "assets/ornament-" + number + ".svg";
-    ornament.className = "decoration";
-    ornament.id = "ornament-" + number;
 
-    // where the ornament goes
-    var box = tree.getBoundingClientRect();
+// ---------- hanging ornaments on the tree ----------
 
-    ornament.style.left = (e.clientX - box.left) + "px";
-    ornament.style.top = (e.clientY - box.top) + "px";
+var ornament = null; // the one you picked up
+var ornaments = [];  // all 25 ornament images
+var treeImage;
+var lastX = 0;       // where the last one was hung
+var lastY = 0;
 
-    tree.appendChild(ornament);
+// p5 runs this once at the start
+function setup() {
+    // put the canvas inside the tree div
+    createCanvas(560, 590).parent("tree");
 
-    // fade ornament in calendar
-    var tiles = document.querySelectorAll(".tile");
-    var droppedTile = tiles[Number(number) - 1];
+    // load the tree, then draw it when it is ready
+    treeImage = createImg("assets/tree.svg", "");
+    treeImage.hide();
+    treeImage.elt.addEventListener("load", drawTree);
 
-    droppedTile.classList.add("hung");
-    droppedTile.click();
+    // load all 25 ornaments, hidden until they are hung
+    for (var i = 1; i <= 25; i++) {
+        var picture = createImg("assets/ornament-" + String(i).padStart(2, "0") + ".svg", "");
+        picture.hide();
+        ornaments.push(picture);
+    }
+}
 
-});
+// draw the empty tree
+function drawTree() {
+    background("#e4eaff");
+    image(treeImage, 0, 0, width, height);
+}
 
+// click to hang one ornament
+function mousePressed() {
+    hangOrnament();
+}
+
+// drag to hang a row of them
+function mouseDragged() {
+    if (dist(lastX, lastY, mouseX, mouseY) > 65) {
+        hangOrnament();
+    }
+}
+
+// draw the ornament where the mouse is
+function hangOrnament() {
+    // check if the mouse is on the tree
+    var inside = mouseX > 0 && mouseX < width && mouseY > 0 && mouseY < height;
+
+    if (inside && ornament) {
+        image(ornament, mouseX - 30, mouseY - 35, 60, 70);
+        lastX = mouseX;
+        lastY = mouseY;
+    }
+}
+
+
+// ---------- buttons under the tree ----------
+
+// clear just draws the empty tree again
+document.querySelector("#clear-tree").addEventListener("click", drawTree);
 
 // save tree as an image
-captureButton.addEventListener("click", function() {
-
-    html2canvas(tree, {
-        backgroundColor: "#140fa2",
-        scale: 2,
-        useCORS: true,
-        allowTaint: false
-
-    }).then(function(canvas) {
-
-        var link = document.createElement("a");
-        link.download = "christmas-tree.png";
-        link.href = canvas.toDataURL("image/png");
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-    }).catch(function(error) {
-        console.log(error);
-    });
-
+document.querySelector("#capture-tree").addEventListener("click", function() {
+    saveCanvas("christmas-tree", "png");
 });

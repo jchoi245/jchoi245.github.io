@@ -1,7 +1,9 @@
+/* ---------- colors and fonts ---------- */
+
 body {
     margin: 0;
-    background: #4242a0;
-    color: white;
+    background: #e4eaff;
+    color: #23236b;
     font-family: futura, sans-serif;
 }
 
@@ -9,43 +11,38 @@ button {
     font-family: futura, sans-serif;
 }
 
+/* pixel font for the titles and numbers */
 h1, h2, .tile {
     font-family: "pf-pixelscript", cursive;
     font-weight: 400;
 }
 
-h1 {
-    font-size: 4vw;
+p {
+    font-size: 18px;
+    line-height: 1.4;
     margin: 0;
-    line-height: 1.2;
 }
 
-h2 {
-    font-size: 3vw;
-    margin: 10px 0;
-}
 
+/* ---------- page layout ---------- */
+
+/*  calendar on the left tree on the right */
 .page {
-    height: 100vh;
+    min-height: 100vh;
+    max-width: 190vh;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    padding: 3vw;
-    gap: 2vw;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto 1fr;
+    padding: 2vh 4vw;
+    gap: 3vh 4vw;
     box-sizing: border-box;
 
+    /* where each section goes */
     grid-template-areas:
         "title right"
-        "calendar right";
-}
-
-header {
-    grid-area: title;
-}
-
-header p {
-    font-size: 1.5vw;
-    margin-bottom: 0;
+        "calendar right"
+        "challenge right";
 }
 
 .right {
@@ -54,53 +51,78 @@ header p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1vh;
 }
 
+
+/* ---------- title ---------- */
+
+header {
+    grid-area: title;
+    align-self: end;
+}
+
+h1 {
+    font-size: min(3.3vw, 6vh);
+    margin: 0;
+    line-height: 1.2;
+}
+
+
+/* ---------- calendar ---------- */
+
+/* 5 x 5 calendar */
 #calendar {
     grid-area: calendar;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1vw;
-    width: 100%;
-    max-width: 65vh;
-    align-self: start;
+    gap: 1vh;
+    max-width: 36vh;
 }
 
+/* day buttons */
 .tile {
     aspect-ratio: 1 / 1;
-    background: #ff0000;
-    color: white;
+    background: #c92a3e;
+    color: #fff5e1;
     border: none;
-    border-radius: 2vw;
-    font-size: min(3.5vw, 6vh);
+    border-radius: 25%;
+    font-size: 3.6vh;
     cursor: pointer;
     display: grid;
     place-items: center;
     line-height: 1;
-    padding: 0 0 8px 0;
+    padding: 5px 0 0 0;
     box-sizing: border-box;
     min-width: 0;
 }
 
-.selected {
-    outline: 4px solid white;
-    outline-offset: 4px;
+.tile:hover {
+    background-color: #e0455a;
 }
 
+/* outline on the day that is clicked */
+.selected {
+    outline: 3px solid #23236b;
+    outline-offset: 3px;
+}
+
+/* when a day is done, hide the number and show the ornament */
 .tile.completed {
-    background-color: transparent;
-    background-size: auto 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    background-size: auto 80%;
     background-repeat: no-repeat;
     background-position: center;
     color: transparent;
-    cursor: grab;
     transition: background-size 0.2s;
 }
 
+/* ornament gets bigger on hover */
 .tile.completed:hover {
-    background-size: auto 65%;
+    background-size: auto 95%;
 }
 
+/* ornament picture for each day */
 .tile:nth-child(1).completed {
     background-image: url("assets/ornament-01.svg");
 }
@@ -201,58 +223,85 @@ header p {
     background-image: url("assets/ornament-25.svg");
 }
 
-.hung {
-    opacity: 0.3;
-}
 
-#tree {
-    position: relative;
-    width: 100%;
-    max-width: 60vh;
-}
+/* ---------- challenge ---------- */
 
-#tree img {
-    width: 100%;
-    display: block;
-    pointer-events: none;
-}
-
-#tree .decoration {
-    width: 10%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: auto;
-    transition: transform 0.2s;
-}
-
-#tree .decoration:hover {
-    transform: translate(-50%, -50%) scale(1.15);
-    z-index: 10;
-}
-
+/* day, button and challenge text */
 .challenge {
-    text-align: center;
-    font-size: 1.2vw;
+    grid-area: challenge;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
 }
+
+h2 {
+    font-size: min(2.6vw, 4.2vh);
+    line-height: 1.2;
+    width: calc(36vh - 98px); /* so the button ends where the calendar ends */
+    color: #c92a3e;
+    margin: 0;
+}
+
+/* full width so it goes on its own line */
+#task {
+    color: #c92a3e;
+    width: 100%;
+    font-size: 18px;
+}
+
+
+/* ---------- tree ---------- */
+
+/* as tall as the page */
+#tree {
+    width: min(86vh, 52vw);
+}
+
+#tree canvas {
+    width: 100% !important; /* p5 sets its own size, so override it */
+    height: auto !important;
+    display: block;
+    cursor: crosshair;
+}
+
+
+/* ---------- buttons ---------- */
 
 #done {
-    background: white;
-    color: blue;
+    background: #c92a3e;
+    color: #fff5e1;
+    font-size: 12px;
+    width: 90px;
     border: none;
     border-radius: 20px;
-    padding: 10px 20px;
+    padding: 5px 0;
     cursor: pointer;
 }
 
-#capture-tree {
-    background: white;
-    color: #140fa2;
+/* small text and buttons under the tree */
+.tools {
+    width: 100%;
+    display: flex;
+    gap: 24px;
+}
+
+/* pushes the buttons to the right */
+.tools p {
+    font-size: 14px;
+    margin-right: auto;
+}
+
+.tools button {
+    background: none;
+    color: #23236b;
+    font-size: 14px;
     border: none;
-    border-radius: 20px;
-    padding: 10px 20px;
+    padding: 0;
     cursor: pointer;
-    display: block;
-    margin: 15px auto;
+}
+
+.tools button:hover {
+    text-decoration: underline;
 }
