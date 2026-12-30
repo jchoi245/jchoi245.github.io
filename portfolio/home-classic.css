@@ -292,6 +292,19 @@ a.thumb:focus-visible .thumb-desc { color: var(--orange); }
   a.thumb:hover .thumb-info .thumb-desc { color: #fff; }
 }
 
+/* More Works: smaller tiles, captions always below the image */
+.more-title { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--line); }
+.more-grid .thumb-info { position: static; display: block; padding: 0; background: none; opacity: 1; }
+.more-grid .thumb-info .thumb-name { margin-top: 12px; color: var(--muted); }
+.more-grid .thumb .thumb-info .thumb-desc { color: var(--fg); }
+.more-grid img.cover { object-position: top; }
+.more-grid a.thumb:hover .thumb-info .thumb-desc,
+.more-grid a.thumb:focus-visible .thumb-info .thumb-desc { color: var(--orange); }
+@media (min-width: 681px) {
+  .works-grid.more-grid { row-gap: 48px; }
+  .row-tall .thumb-media { aspect-ratio: auto; height: 40cqw; }   /* the wide and narrow tile share one height */
+}
+
 /* ===== Phones ===== */
 @media (max-width: 680px) {
   :root { --m: 11px; --edge: 11px; }
