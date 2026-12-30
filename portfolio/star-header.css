@@ -1,0 +1,174 @@
+/* ===== Star header (Nov 21 original) =====
+   3D "jc" logo top left, a star that opens into the Work / Resume / Play pill, the page name under it,
+   light/dark toggle top right. Every rule is scoped to .star-header so it can sit on pages that also load
+   styles.css. Use with star-nav.js (tap to open on touch screens). */
+
+/* the stars are drawn teal; show them solid black, or white in dark mode */
+:root { --icon-filter: brightness(0); }
+:root[data-theme="dark"] { --icon-filter: brightness(0) invert(1); }
+
+.star-header {
+  position: relative;
+  height: 131px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 3D logo (logo3d.js), top left */
+.star-header .logo3d {
+  position: absolute;
+  top: 48px;
+  left: 6px;   /* letters as far from the edge as the light/dark circle */
+  margin: 0;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+}
+.star-header .logo3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.star-header .logo3d.is-ready canvas { opacity: 1; }
+.star-header .logo3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--fg);
+  opacity: 0;
+}
+.star-header .logo3d.is-fallback .logo3d-fallback { opacity: 1; }
+
+/* the star that opens into the pill menu */
+.star-header .nav {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  transition: width .45s var(--ease) .15s;   /* small grace period before closing */
+}
+.star-header .nav::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  border: 1px solid transparent;
+  border-radius: 19px;
+  transition: border-color .3s ease .15s, background-color .3s ease .15s;
+}
+.star-header .nav-toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity .2s ease .15s, scale .35s var(--ease) .15s;
+}
+.star-header .nav-toggle img { width: 48.7814px; height: 48.7814px; }
+.star-header .nav-toggle img,
+.star-header .nav-star img { filter: var(--icon-filter); }
+.star-header .nav-star {
+  position: absolute;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.star-header .nav-star img { width: 14px; height: 14px; }
+.star-header .nav-star.left { left: 6px; }
+.star-header .nav-star.right { right: 6px; }
+.star-header .nav-links {
+  position: absolute;
+  inset: 5px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease, visibility 0s linear .15s;
+}
+.star-header .nav-links a {
+  padding: 8px 4px;
+  font-size: 14px;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color .25s ease;
+}
+.star-header .nav-links a[aria-current="page"],
+.star-header .nav-links a:hover,
+.star-header .nav-links a:focus-visible { color: var(--fg); outline: none; }
+
+/* open: mouse hover (only on devices that really hover), keyboard focus, or a tap (.open) */
+@media (hover: hover) {
+  .star-header .nav:hover { width: 460px; transition-delay: 0s; }
+  .star-header .nav:hover::before { border-color: var(--fg); background-color: var(--bg); transition-delay: 0s; }
+  .star-header .nav:hover .nav-toggle { opacity: 0; scale: .4; pointer-events: none; transition-delay: 0s; }
+  .star-header .nav:hover .nav-star { opacity: 1; transition-delay: .1s; }
+  .star-header .nav:hover .nav-links { opacity: 1; visibility: visible; transition: opacity .25s ease .1s, visibility 0s; }
+  .star-header:has(.nav:hover) .page-label { opacity: 0; }
+}
+.star-header .nav:has(:focus-visible), .star-header .nav.open { width: 460px; transition-delay: 0s; }
+.star-header .nav:has(:focus-visible)::before, .star-header .nav.open::before { border-color: var(--fg); background-color: var(--bg); transition-delay: 0s; }
+.star-header .nav:has(:focus-visible) .nav-toggle, .star-header .nav.open .nav-toggle { opacity: 0; scale: .4; pointer-events: none; transition-delay: 0s; }
+.star-header .nav:has(:focus-visible) .nav-star, .star-header .nav.open .nav-star { opacity: 1; transition-delay: .1s; }
+.star-header .nav:has(:focus-visible) .nav-links, .star-header .nav.open .nav-links { opacity: 1; visibility: visible; transition: opacity .25s ease .1s, visibility 0s; }
+
+/* page name under the star */
+.star-header .page-label {
+  position: absolute;
+  top: 114px;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--fg);
+  transition: opacity .25s ease;
+}
+.star-header:has(.nav.open, .nav :focus-visible) .page-label { opacity: 0; }
+
+/* light / dark toggle, top right */
+.star-header .theme-toggle {
+  position: absolute;
+  top: 64px;
+  right: 13px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.star-header .theme-icon {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: rotate .5s var(--ease);
+}
+.star-header .theme-toggle:hover .theme-icon, .star-header .theme-toggle:focus-visible .theme-icon { rotate: 180deg; }
+.star-header .theme-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; border-radius: 50%; }
+
+
+/* on project pages (styles.css) the header is in the flow, so the page doesn't need the old 217px top gap */
+.star-header + main.case { padding-top: 80px; }
+
+@media (max-width: 680px) {
+  .star-header .logo3d { top: 56px; left: 11px; width: 48px; height: 48px; }
+  .star-header .theme-toggle { right: 11px; }
+  .star-header .nav.open, .star-header .nav:has(:focus-visible) { width: calc(100vw - 32px); }
+  .star-header .nav-links { gap: 12%; }
+}

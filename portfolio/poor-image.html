@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Defense of the Poor Image — Jaclyn Choi</title>
+<meta name="description" content="Jaclyn Choi, product and visual designer at RISD: interfaces, identities and type.">
+<link rel="stylesheet" href="styles.css?v=85">
+<script>
+  // apply a saved light/dark choice before the page draws (no flash)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="https://use.typekit.net/skp0qpv.css?v=2">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo3d" href="index.html" aria-label="Jaclyn Choi, home">
+    <canvas aria-hidden="true"></canvas>
+    <span class="logo3d-fallback" aria-hidden="true">jc</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" aria-current="page">Work</a><br>
+    <a href="about.html">About</a><br>
+    <a href="resume.html">Resume</a>
+  </nav>
+  <p class="site-contact">For inquiries<br><a href="mailto:yeondollchoi123@gmail.com">yeondollchoi123@gmail.com</a></p>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main class="case">
+  <h1 class="case-title">In Defense of the Poor Image</h1>
+
+  <section class="info" aria-label="Project overview">
+    <div class="info-text">
+      <p>A booklet and a website for an excerpt of Hito Steyerl&rsquo;s 2009 essay on low-resolution images that are copied and shared online. Both use lime green, pixel lettering and a monospaced text face.</p>
+    </div>
+    <dl class="info-facts">
+      <div><dt>Role</dt><dd>Editorial design, web design</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Type</dt><dd>LoRes 12, Config Mono</dd></div>
+      <div><dt>Format</dt><dd>Booklet, desktop and mobile prototypes in Figma</dd></div>
+    </dl>
+  </section>
+
+  <div class="stack">
+    <figure><img src="assets/work/poor-image-set-assets.jpg" width="2880" height="1620" decoding="async" alt="All pieces on black: the lime green booklet cover, three open spreads, the website on a laptop and three phone screens"></figure>
+    <section><figure class="stack-screen"><video src="assets/work/poor-image-desktop.mp4" poster="assets/work/poor-image-desktop.jpg" width="1440" height="924" autoplay muted loop playsinline controls preload="metadata"
+        aria-label="Screen recording of the desktop website: the title page, then the four sections of the essay in lime green, white and black"></video></figure>
+      <div class="stack-cap"><h2>Website, desktop</h2><p>Introduction, two sections and footnotes, with tabs to move between them</p></div></section>
+    <section><figure><img src="assets/work/poor-image-set-mobile.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Four phone screens: home, Introduction, Low Resolutions and Resurrection"></figure>
+      <div class="stack-cap"><h2>Website, mobile</h2><p>Each section opens with a full-width image</p></div></section>
+    <section><figure><img src="assets/work/poor-image-set-cover.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Back and front cover in lime green, with the title in pixel lettering"></figure>
+      <div class="stack-cap"><h2>Booklet</h2><p>4 &times; 8 in, 12 pages including the cover</p></div></section>
+    <section><figure><img src="assets/work/poor-image-set-opening.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Two open spreads: three images with pull quotes, then the colophon and title page"></figure>
+      <div class="stack-cap"><h2>Opening pages</h2><p>Images and quotes come before the text</p></div></section>
+    <section><figure><img src="assets/work/poor-image-set-text.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Three open text spreads with sentences highlighted in lime green"></figure>
+      <div class="stack-cap"><h2>Text pages</h2><p>Key sentences are highlighted in the cover color</p></div></section>
+  </div>
+
+  <a class="case-next" href="brick.html"><span>Next project</span><strong>Brick</strong></a>
+
+</main>
+
+
+<script src="nav.js?v=5"></script>
+<script src="reveal.js?v=2"></script>
+<script type="module" src="logo3d.js?v=9"></script>
+<script>
+  // respect "reduce motion": don't autoplay the recording
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
+</script>
+</body>
+</html>

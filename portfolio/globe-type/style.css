@@ -1,0 +1,356 @@
+/* Globe Type — dark edition
+   Mood: a night observatory chart. Globes glow like planets on black, mapped in fine white lines.
+   Type: one family, Inter Tight (bold for the name, regular for everything else).
+   Colour: black, white, one grey. The letters' palettes are the only colour on the page.
+   Grid: one left-aligned column; spacing in multiples of 8px. No cards, no shadows. */
+
+/* ---------- Fonts (shared with the portfolio) ---------- */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../fonts/InterTight-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../fonts/InterTight-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../fonts/InterTight-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: #fff;
+  --muted: #8a8a8a;
+  --line: rgba(255, 255, 255, .16);
+  --font: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* one left-aligned column for the whole page */
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* the real words are kept for screen readers but not shown */
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Hero ---------- */
+#hero {
+  position: relative;
+  padding: 48px 0 40px;
+}
+
+/* the title stretches to the full column width */
+#title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#title img {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  height: auto;
+}
+.title-space { flex: 0.35 1 0; }
+
+/* link back to the portfolio, top right */
+.back-link {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  z-index: 1;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.back-link:hover,
+.back-link:focus-visible { color: var(--fg); outline: none; }
+
+/* the one sentence about the project: large, quiet, with the name lit */
+#intro {
+  max-width: min(960px, calc(100% - 200px));
+  margin: 0 0 40px;
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  perspective: 600px;
+}
+#intro .strong {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+/* "Globe Type" in the sentence is spelled with the plain globe letters */
+.glyph-word {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.04em;
+  vertical-align: -0.12em;
+}
+.glyph-word img {
+  height: 1.05em;
+  width: auto;
+}
+
+/* each word rolls forward into place like a globe turning toward you */
+.word-in {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 50% -0.6em;
+  animation: roll-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+@keyframes roll-in {
+  from { opacity: 0; transform: rotateX(-90deg); }
+  to   { opacity: 1; transform: rotateX(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-in { opacity: 1; animation: none; }
+}
+
+/* ---------- Studio: no card, just hairlines ---------- */
+#studio {
+  margin-bottom: 96px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Controls ---------- */
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 48px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.group-end { margin-left: auto; }
+
+.label,
+.field-label {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* options are small rounded buttons: outlined when off, solid white when chosen */
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.choice:hover { border-color: rgba(255, 255, 255, .6); }
+.choice:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+.choice.active {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* size slider: a thin white line */
+.slider-box { gap: 16px; }
+#size-slider {
+  width: 160px;
+  margin: 0;
+  accent-color: var(--fg);
+  cursor: pointer;
+}
+#size-value {
+  min-width: 32px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  text-align: right;
+}
+
+/* ---------- Alphabet strip ---------- */
+#letter-grid {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  gap: 4px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.alpha-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.alpha-card img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+}
+.alpha-card span {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* ---------- Typing field: a clear box with its own label ---------- */
+.field {
+  padding: 24px 0 0;
+}
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+}
+#typing {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 16px 16px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .06);
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  caret-color: var(--fg);
+  resize: vertical;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+#typing::placeholder { color: var(--muted); }
+#typing:hover { border-color: rgba(255, 255, 255, .5); }
+#typing:focus {
+  outline: none;
+  border-color: var(--fg);
+  background: rgba(255, 255, 255, .09);
+}
+
+/* ---------- Where the letters are drawn ---------- */
+#canvas {
+  padding: 40px 0 0;
+  min-height: 240px;
+}
+#output { line-height: 0; }
+
+/* one word stays together on a line */
+.word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  vertical-align: top;
+}
+.letter {
+  display: block;
+  width: auto;
+}
+
+/* Spacing follows the size slider (--letter-size is set by script.js):
+   letter margin-right = tracking, margin-bottom = leading, word margin-right = word space. */
+.letter {
+  height: var(--letter-size, 110px);
+  margin-right: calc(var(--letter-size, 110px) * 0.03);
+  margin-bottom: calc(var(--letter-size, 110px) * 0.25);
+}
+.word { margin-right: calc(var(--letter-size, 110px) * 0.44); }
+
+/* grid off: trimmed letters get more tracking */
+.no-grid .letter {
+  margin-right: calc(var(--letter-size, 110px) * 0.16);
+  margin-bottom: calc(var(--letter-size, 110px) * 0.33);
+}
+.no-grid .word { margin-right: calc(var(--letter-size, 110px) * 0.27); }
+
+/* ---------- Medium screens ---------- */
+@media (max-width: 1000px) {
+  #letter-grid {
+    grid-template-columns: repeat(13, 1fr);
+    row-gap: 16px;
+  }
+  .alpha-card img { height: 44px; }
+  #intro { font-size: 32px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  #hero { padding: 32px 0 32px; }
+  #title { gap: 2px; }
+
+  #intro {
+    max-width: none;
+    margin-bottom: 24px;
+    font-size: 26px;
+  }
+  .back-link {
+    position: static;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  #controls { gap: 16px 32px; }
+  .group-end { margin-left: 0; }
+  .choice { height: 30px; padding: 0 12px; font-size: 14px; }
+  #size-slider { width: 120px; }
+
+  #letter-grid {
+    grid-template-columns: repeat(9, 1fr);
+    padding: 16px 0;
+  }
+  .alpha-card img { height: 32px; }
+
+  #studio { margin-bottom: 48px; }
+  #canvas { padding-top: 24px; min-height: 200px; }
+}

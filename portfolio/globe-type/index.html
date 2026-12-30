@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Globe Type</title>
+  <link rel="stylesheet" href="style.css?v=21">
+</head>
+<body>
+
+  <main class="wrap">
+
+    <!-- Hero: the title is spelled with the globe letters themselves -->
+    <section id="hero">
+      <!-- back to the Globe Type project page in the portfolio -->
+      <a class="back-link" href="../globe-type.html">← about this project</a>
+      <!-- each word rolls in like the surface of a turning globe;
+           --i is the word's order, used to delay its animation -->
+      <p id="intro">
+        <span class="word-in glyph-word" style="--i: 0" role="img" aria-label="Globe"><img src="letters/original/plain/G.svg" alt=""><img src="letters/original/plain/L.svg" alt=""><img src="letters/original/plain/O.svg" alt=""><img src="letters/original/plain/B.svg" alt=""><img src="letters/original/plain/E.svg" alt=""></span>
+        <span class="word-in glyph-word" style="--i: 1" role="img" aria-label="Type"><img src="letters/original/plain/T.svg" alt=""><img src="letters/original/plain/Y.svg" alt=""><img src="letters/original/plain/P.svg" alt=""><img src="letters/original/plain/E.svg" alt=""></span>
+        <span class="word-in" style="--i: 2">is</span>
+        <span class="word-in" style="--i: 3">a</span>
+        <span class="word-in" style="--i: 4">modular</span>
+        <span class="word-in" style="--i: 5">typeface</span>
+        <span class="word-in" style="--i: 6">created</span>
+        <span class="word-in" style="--i: 7">by</span>
+        <span class="word-in" style="--i: 8">Jaclyn&nbsp;Choi.</span>
+      </p>
+      <h1 class="hidden-text">Globe Type</h1>
+    </section>
+
+    <!-- Studio: controls, typing box and the drawn letters, all in one card -->
+    <section id="studio">
+
+      <div id="controls">
+        <div class="group">
+          <span class="label">Colors</span>
+          <div class="segment">
+            <button id="btn-original" class="choice active">original</button>
+            <button id="btn-rainbow" class="choice">neon</button>
+            <button id="btn-pastel" class="choice">pastel</button>
+          </div>
+        </div>
+        <div class="group">
+          <span class="label">Grid</span>
+          <div class="segment">
+            <button id="btn-grid-on" class="choice active">on</button>
+            <button id="btn-grid-off" class="choice">off</button>
+          </div>
+        </div>
+        <div class="group">
+          <span class="label">Size</span>
+          <div class="segment slider-box">
+            <input id="size-slider" type="range" min="24" max="170" step="1" value="110" aria-label="Letter size">
+            <span id="size-value">110</span>
+          </div>
+        </div>
+        <div class="group group-end">
+          <div class="segment">
+            <button id="btn-clear" class="choice">clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- All 26 letters, shown in the colors and grid picked above -->
+      <div id="letter-grid" aria-label="The alphabet"></div>
+
+      <div class="field">
+        <label class="field-label" for="typing">Your text</label>
+        <textarea id="typing" rows="2" spellcheck="false" placeholder="Type something...">TRY GLOBE TYPE</textarea>
+      </div>
+
+      <!-- The typed text, drawn with globe letters -->
+      <div id="canvas">
+        <div id="output"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>

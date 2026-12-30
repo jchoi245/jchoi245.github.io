@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL Alphabet Handbook — Jaclyn Choi</title>
+<meta name="description" content="Jaclyn Choi, product and visual designer at RISD: interfaces, identities and type.">
+<link rel="stylesheet" href="https://use.typekit.net/skp0qpv.css?v=2">
+<link rel="stylesheet" href="styles.css?v=85">
+<script>
+  // apply a saved light/dark choice before the page draws (no flash)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo3d" href="index.html" aria-label="Jaclyn Choi, home">
+    <canvas aria-hidden="true"></canvas>
+    <span class="logo3d-fallback" aria-hidden="true">jc</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" aria-current="page">Work</a><br>
+    <a href="about.html">About</a><br>
+    <a href="resume.html">Resume</a>
+  </nav>
+  <p class="site-contact">For inquiries<br><a href="mailto:yeondollchoi123@gmail.com">yeondollchoi123@gmail.com</a></p>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main class="case">
+  <h1 class="case-title">ASL Alphabet Handbook</h1>
+
+  <section class="info" aria-label="Project overview">
+    <div class="info-text">
+      <p>A handbook and a web app for the 26 letters of the American Sign Language (ASL) alphabet. The handbook pairs a photo of each handshape with a reason to learn ASL. The web app shows the same content and adds a quiz and camera practice.</p>
+      <div class="case-actions"><a class="case-link" href="asl-learn/index.html">Try the app</a></div>
+    </div>
+    <dl class="info-facts">
+      <div><dt>Role</dt><dd>Design, photography direction, front-end prototype</dd></div>
+      <div><dt>Context</dt><dd>DS 1, RISD</dd></div>
+      <div><dt>Print</dt><dd>Accordion fold-out, 14 panels, 63 &times; 6 in</dd></div>
+      <div><dt>App</dt><dd>HTML, CSS, JavaScript, MediaPipe</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" aria-label="The handbook, scroll sideways">
+    <div class="sec-full">
+      <div class="reader-frame">
+        <div class="reader-track" tabindex="0" aria-label="Handbook panels, scroll sideways">
+        <img src="assets/asl/p00.jpg?v=2" width="900" height="1200" decoding="async" alt="Cover: A–Z reasons to learn American Sign Language, ASL Alphabet Handbook">
+        <img src="assets/asl/p01.jpg?v=2" width="900" height="1200" decoding="async" alt="Letters A and B">
+        <img src="assets/asl/p02.jpg?v=2" width="900" height="1200" decoding="async" alt="Letters C and D">
+        <img src="assets/asl/p03.jpg?v=2" width="900" height="1200" decoding="async" alt="Letters E and F">
+        <img src="assets/asl/p04.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters G and H">
+        <img src="assets/asl/p05.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters I and J">
+        <img src="assets/asl/p06.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters K and L">
+        <img src="assets/asl/p07.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters M and N">
+        <img src="assets/asl/p08.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters O and P">
+        <img src="assets/asl/p09.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters Q and R">
+        <img src="assets/asl/p10.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters S and T">
+        <img src="assets/asl/p11.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters U and V">
+        <img src="assets/asl/p12.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters W and X">
+        <img src="assets/asl/p13.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="Letters Y and Z">
+        </div>
+      </div>
+      <p class="figs-cap">All fourteen panels. Scroll sideways.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="margin-top:clamp(56px,6vw,96px)" aria-label="All pieces">
+    <div class="sec-full">
+      <figure class="fig"><img src="assets/work/asl-assets.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="All pieces on black: the accordion handbook unfolded to its 14 panels, the folded handbook, and the web app on two phones and a laptop"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Accordion handbook</h2></div>
+    <div class="sec-body">
+      <p>The handbook folds into 14 panels. Every panel after the cover holds two letters, each with a photo of the handshape, the capital and lowercase forms, and a short text.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Web app</h2></div>
+    <div class="sec-body">
+      <p>A web app for practising the ASL alphabet with the photos and text from the handbook.</p>
+      <ul class="points">
+        <li><h3>Mobile layout</h3><p>Quiz answers are arranged in a two-by-two grid.</p></li>
+        <li><h3>Handshape recognition</h3><p>&ldquo;Sign it&rdquo; reads the user&rsquo;s handshape through the camera and shows whether it is correct. Video is processed only in the browser.</p></li>
+        <li><h3>About ASL</h3><p>The app states that fingerspelling is one part of ASL and recommends learning from Deaf teachers.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="App on a phone">
+    <div class="sec-full">
+      <div class="phones" style="--phones-bg:#dcebf2">
+        <img src="assets/work/asl-simple-letters-m.jpg" width="780" height="1688" loading="lazy" alt="List of letters on a phone">
+        <img src="assets/work/asl-simple-letter-m.jpg" width="780" height="1688" loading="lazy" alt="The letter A on a phone">
+        <img src="assets/work/asl-simple-quiz-m.jpg" width="780" height="1688" loading="lazy" alt="Quiz on a phone, answers in a two-by-two grid">
+      </div>
+    </div>
+  </section>
+
+  <a class="case-next" href="year-of-the-rabbit.html"><span>Next project</span><strong>Year of the Rabbit</strong></a>
+
+</main>
+
+
+<script src="nav.js?v=5"></script>
+<script src="reveal.js?v=2"></script>
+<script type="module" src="logo3d.js?v=9"></script>
+<script src="asl-strip.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+/* ===== Landing page (index.html), restored to the Nov 21 version =====
+   Its own stylesheet, so the rest of the site (styles.css) is untouched.
+   Large intro, a hairline, then "Selected Works" in a 12-column grid of animated tiles.
+   The header is the same one as in styles.css; change both together.
+   Black and white only; orange only on a project title when hovered. Spacing in 8px steps. */
+
+@font-face { font-family: 'Inter Tight'; src: url('fonts/InterTight-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter Tight'; src: url('fonts/InterTight-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter Tight'; src: url('fonts/InterTight-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* ===== Tokens: white by default, html[data-theme="dark"] for dark (same switch as the rest of the site) ===== */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #000;
+  --muted: #6b6b6b;
+  --line: rgba(0, 0, 0, .75);
+  --orange: #f26a00;
+  --thumb-default: #f2f2f2;
+  --icon-filter: brightness(0);          /* stars in solid black */
+  --edge: 13px;                         /* header margin */
+  --g: 14px;
+  --small: 14px;
+  --soft: #919191;
+  --m: calc(7.5vw + 13px);              /* side margin around the work: 121px at 1440 */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: 'neue-haas-grotesk-text', 'Helvetica Neue', 'Inter Tight', Helvetica, Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101010;
+  --fg: #fff;
+  --muted: #a3a3a3;
+  --soft: #7a7a7a;
+  --line: rgba(255, 255, 255, .2);
+  --orange: #ff7300;
+  --thumb-default: #1c1c1c;
+  --icon-filter: brightness(0) invert(1); /* stars in solid white */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease, color .3s ease;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* ===== Header: logo in column 1, nav in column 3, contact in column 4. Scrolls away with the page. ===== */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--g);
+  align-items: start;
+  padding: 26px var(--edge) 0;
+  pointer-events: none;                /* only the links take clicks; the page below stays clickable */
+}
+.site-header > * { pointer-events: auto; }
+.site-nav, .site-contact {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--small);
+  line-height: 1.2;
+  color: var(--fg);
+}
+.site-nav { grid-column: 3; }
+.site-contact { grid-column: 4; }
+.site-nav a, .site-contact a { transition: color .2s ease; }
+.site-nav a:hover, .site-contact a:hover,
+.site-nav a:focus-visible, .site-contact a:focus-visible { color: var(--soft); outline: none; }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+/* chrome "jc" (logo3d.js), links home */
+.logo3d {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  display: block;
+  /* the letters start at the top of "Work" and end on the baseline of "Resume";
+     their left edge is as far from the window as the light/dark circle on the right */
+  margin: -5.7px 0 0 -12.7px;
+  width: 62.4px;
+  height: 62.4px;
+}
+.logo3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.logo3d.is-ready canvas { opacity: 1; }
+.logo3d-fallback {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 38px;
+  color: var(--fg);
+  opacity: 0;
+}
+.logo3d.is-fallback .logo3d-fallback { opacity: 1; }
+
+/* light / dark: a half-filled circle at the far right */
+.theme-toggle {
+  position: absolute;
+  top: 18px;                           /* centred on the first line of text */
+  right: calc(var(--edge) - 7px);
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  padding: 0; border: 0; background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.theme-icon {
+  width: 16px; height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: rotate .5s var(--ease);
+}
+.theme-toggle:hover .theme-icon, .theme-toggle:focus-visible .theme-icon { rotate: 180deg; }
+.theme-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; border-radius: 50%; }
+
+/* ===== Work: intro, then the tiles ===== */
+.works { padding: 217px var(--m) 160px; }
+
+.works-intro {
+  margin: 0 0 32px;                    /* the title hangs from the line, so it reads as the start of the work */
+  padding-bottom: 80px;
+  border-bottom: 1px solid var(--line);
+}
+.works-intro p {
+  max-width: 30em;
+  text-wrap: balance;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(18px, 1.9vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+.works-intro p + p { margin-top: .55em; }
+
+.works-title {
+  margin: 0 0 24px;
+  font-weight: 500;
+  font-size: clamp(16px, 1.5vw, 26px);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  color: var(--muted);
+}
+
+/* 12 columns, 24px gutter; tiles vary in width (--span) and shape (--ratio) and hang from a shared top line */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 64px 24px;
+  align-items: start;
+  container-type: inline-size;
+}
+.thumb { display: block; grid-column: span var(--span, 6); }
+.thumb-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--thumb-bg, var(--thumb-default));
+  aspect-ratio: var(--ratio, 4 / 5);
+}
+.thumb-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb-media img.cover { object-fit: cover; }
+.thumb-media.lined { border: 1px solid rgba(0, 0, 0, .12); }
+a.thumb:focus-visible { outline: none; }
+a.thumb:focus-visible .thumb-media { outline: 1px solid var(--fg); outline-offset: 4px; }
+
+.thumb-name {
+  margin: 12px 0 0;
+  font-weight: 500;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--muted);
+}
+.thumb-desc {
+  max-width: 26em;
+  margin: 2px 0 0;
+  font-weight: 500;
+  font-size: clamp(15px, 1.3vw, 21px);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--fg);
+  transition: color .25s ease;
+}
+a.thumb:hover .thumb-desc,
+a.thumb:focus-visible .thumb-desc { color: var(--orange); }
+
+/* Globe Type: GLOBE over TYPE in globe letters, five to a row */
+.globe-letters {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-content: center;
+  gap: 2% 0;
+  color: var(--fg);
+}
+.globe-letters svg { display: block; width: 100%; height: auto; }
+
+/* ASL handbook: the whole fold-out strip glides past */
+[data-anim="pan"] { container-type: inline-size; }
+.thumb-media img.pan-strip {
+  right: auto;
+  width: auto;
+  height: 100%;
+  object-fit: initial;
+  animation: pan-strip 70s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+[data-anim="pan"].is-playing img.pan-strip { animation-play-state: running; }
+@keyframes pan-strip {
+  from { translate: 0 0; }
+  to   { translate: calc(-100% + 100cqw) 0; }
+}
+
+/* Year of the Rabbit: the pieces take turns (work-anim.js) and drift slowly up and down */
+.thumb-pair { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+.thumb-pair > :first-child { grid-column: span 8; }
+.thumb-pair > :first-child img { object-position: left; }
+[data-theme="dark"] .thumb-media img.ink { filter: invert(1); }   /* black lettering turns white */
+.thumb-pair > :last-child { grid-column: span 4; aspect-ratio: auto; overflow: visible; }   /* as tall as the picture beside it */
+/* these rows sit on their own colour */
+.on-lime,
+.on-pink,
+.on-sky,
+.on-grey { padding: 24px; border-radius: 8px; }
+.on-lime { background: #d4ff00; }
+.on-grey { background: #ebebeb; }
+.on-grey .globe-letters { color: #111; }   /* the grid stays black in dark mode too */
+.on-lime > :last-child { background: url("assets/work/poor-marks.webp") center / 100% 100% no-repeat; }   /* the cover's dots, dashes and brackets, behind the preview */
+.on-pink { background: #f541b3; }
+.on-pink > :first-child img { filter: brightness(0) invert(1); }   /* pink lettering turns white */
+.on-sky {   /* the card box's blue and yellow gradient with its grain */
+  background:
+    url("brick-campaign/assets/grain.png") 0 0 / 58px,
+    radial-gradient(45% 95% at 102% -5%, rgba(238, 240, 160, .95), rgba(238, 240, 160, .55) 40%, rgba(238, 240, 160, 0)),
+    radial-gradient(75% 130% at 18% 5%, rgba(132, 192, 232, .95), rgba(150, 200, 236, .7) 45%, rgba(190, 220, 242, 0)),
+    linear-gradient(#b9d7ee, #d6e7f3);
+}
+[data-theme="dark"] .on-sky img.ink { filter: none; }   /* the lettering stays black here */
+.float {
+  position: absolute;
+  inset: 0;
+  animation: float 3.5s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from { translate: 0 2%; }
+  to   { translate: 0 -2%; }
+}
+
+/* images fading one into the next */
+[data-anim="fade"] img { opacity: 0; transition: opacity .7s ease; }
+[data-anim="fade"] img.on { opacity: 1; }
+
+
+/* With a mouse: the title sits over the image and shows on hover, while the image dims.
+   Touch screens have no hover, so there the title stays below the image. */
+@media (hover: hover) and (min-width: 681px) {
+  .works-grid { row-gap: 24px; }
+  .thumb { position: relative; }
+  .thumb-info {
+    position: absolute;
+    inset: -1px;   /* 1px over, so no light edge shows around the image */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, .82);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  a.thumb:hover .thumb-info,
+  a.thumb:focus-visible .thumb-info { opacity: 1; }
+  .thumb-info .thumb-name { margin-top: 0; color: rgba(255, 255, 255, .78); }
+  a.thumb .thumb-info .thumb-desc,
+  a.thumb:hover .thumb-info .thumb-desc { color: #fff; }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 680px) {
+  :root { --m: 11px; --edge: 11px; }
+  .site-header { grid-template-columns: 1fr 1fr; padding-top: 20px; row-gap: 2px; }
+  .logo3d { grid-row: 1 / span 2; margin-left: -13.7px; }
+  .site-nav { grid-column: 2; grid-row: 1; }
+  .site-contact { grid-column: 2; grid-row: 2; margin-top: 10px; }
+  .theme-toggle { top: 29px; right: auto; left: calc(var(--edge) + 45px); }
+  .works { padding-top: 168px; }
+  .works-intro { margin-bottom: 24px; padding-bottom: 56px; }
+  .works-grid { gap: 48px 0; }
+  .thumb { grid-column: 1 / -1; }
+  .thumb[href="asl-handbook.html"] .thumb-media { aspect-ratio: 4 / 3; }
+  .thumb-pair { display: block; }
+  .thumb-pair > :last-child { aspect-ratio: 8 / 9; margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb-media img.pan-strip,
+  .float { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}

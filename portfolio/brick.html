@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brick — Jaclyn Choi</title>
+<meta name="description" content="Jaclyn Choi, product and visual designer at RISD: interfaces, identities and type.">
+<link rel="stylesheet" href="styles.css?v=85">
+<script>
+  // apply a saved light/dark choice before the page draws (no flash)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="https://use.typekit.net/skp0qpv.css?v=2">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo3d" href="index.html" aria-label="Jaclyn Choi, home">
+    <canvas aria-hidden="true"></canvas>
+    <span class="logo3d-fallback" aria-hidden="true">jc</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" aria-current="page">Work</a><br>
+    <a href="about.html">About</a><br>
+    <a href="resume.html">Resume</a>
+  </nav>
+  <p class="site-contact">For inquiries<br><a href="mailto:yeondollchoi123@gmail.com">yeondollchoi123@gmail.com</a></p>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main class="case">
+  <h1 class="case-title">Brick</h1>
+
+  <section class="info" aria-label="Project overview">
+    <div class="info-text">
+      <p>A campaign that asks parents to swap children&rsquo;s time on social media for making things. It consists of a motion piece, craft cards and an origami kit.</p>
+    </div>
+    <dl class="info-facts">
+      <div><dt>Role</dt><dd>Campaign concept, art direction, print, motion</dd></div>
+      <div><dt>Type</dt><dd>Chauncy Pro, ABC Diatype</dd></div>
+      <div><dt>Deliverables</dt><dd>Craft cards and packaging, origami kit and postcards, 15-second motion piece</dd></div>
+    </dl>
+  </section>
+
+  <div class="stack">
+    <figure><img src="assets/work/brick-set-assets.jpg?v=4" width="2880" height="1620" decoding="async" alt="All pieces on black: the card box, craft cards, origami kit cover and folding instructions, origami paper, postcards, and the motion piece on a phone"></figure>
+    <section><figure class="stack-motion">
+        <img src="assets/work/brick-still-stat.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="Still: on average, people spend over 2.5 hours a day on social media">
+        <video src="assets/work/brick-motion.mp4" poster="assets/work/brick-still-crane.jpg" width="864" height="1080"
+          controls muted loop playsinline preload="metadata"
+          aria-label="Motion piece: a square in a phone feed turns into pink paper, folds into a crane and flies away"></video>
+        <img src="assets/work/brick-still-square.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="Still: one square in the feed turns pink">
+      </figure>
+      <div class="stack-cap"><h2>Motion piece</h2><p>15 seconds. A square in a phone feed turns into paper and folds into a crane</p></div></section>
+    <section><figure><img src="assets/work/brick-set-box.jpg?v=3" width="2880" height="1620" loading="lazy" decoding="async" alt="The card box standing up, front and back, with the slogan along the side"></figure>
+      <div class="stack-cap"><h2>Card box</h2><p>Front and back</p></div></section>
+    <section><figure><img src="assets/work/brick-set-cards.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Ten craft cards, fronts and backs, including a paper fortune teller, a friendship bracelet and a pinecone bird feeder"></figure>
+      <div class="stack-cap"><h2>Craft cards</h2><p>2.5 &times; 3.5 in. A craft on the front, materials and steps on the back</p></div></section>
+    <section><figure><img src="assets/work/brick-set-kit.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Origami kit cover, front and back, and the two sides of the folding instructions"></figure>
+      <div class="stack-cap"><h2>Origami kit</h2><p>Cover and instructions for folding a paper crane</p></div></section>
+    <section><figure><img src="assets/work/brick-set-paper.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Five sheets of origami paper with small cranes, in blue, white, black and pink"></figure>
+      <div class="stack-cap"><h2>Origami paper</h2><p>Five designs, 6 &times; 6 in</p></div></section>
+    <section><figure><img src="assets/work/brick-set-postcards.jpg" width="2880" height="1620" loading="lazy" decoding="async" alt="Postcard front with a black paper crane, and back with the line I made this for you"></figure>
+      <div class="stack-cap"><h2>Postcards</h2><p>For giving a finished craft to someone</p></div></section>
+    <section><figure><img src="assets/work/brick-cover-wide.jpg" width="2800" height="1400" loading="lazy" decoding="async" alt="Brick campaign image: make your time tangible, with a pink paper crane"></figure>
+      <div class="stack-cap"><h2>Campaign image</h2><p>Slogan and paper crane</p></div></section>
+  </div>
+
+  <a class="case-next" href="globe-type.html"><span>Next project</span><strong>Globe Type</strong></a>
+
+</main>
+
+
+<script src="nav.js?v=5"></script>
+<script src="reveal.js?v=2"></script>
+<script type="module" src="logo3d.js?v=9"></script>
+</body>
+</html>

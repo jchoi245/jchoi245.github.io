@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaclyn Choi — Work</title>
+<!-- Landing page restored to the Nov 21 version. It uses its own stylesheet (home-classic.css);
+     the other pages keep styles.css. The Dec 8 version is saved in ~/portfolio-backups/. -->
+<link rel="stylesheet" href="https://use.typekit.net/skp0qpv.css?v=2">
+<link rel="stylesheet" href="home-classic.css?v=40">
+<script>
+  // apply a saved light/dark choice before the page draws (no flash)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo3d" href="index.html" aria-label="Jaclyn Choi, home">
+    <canvas aria-hidden="true"></canvas>
+    <span class="logo3d-fallback" aria-hidden="true">jc</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" aria-current="page">Work</a><br>
+    <a href="about.html">About</a><br>
+    <a href="resume.html">Resume</a>
+  </nav>
+  <p class="site-contact">For inquiries<br><a href="mailto:yeondollchoi123@gmail.com">yeondollchoi123@gmail.com</a></p>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<main class="works">
+  <section class="works-intro" aria-label="About">
+    <p>I&rsquo;m Jaclyn Choi, a designer focused on UI/UX and branding.</p>
+    <p>I create intuitive, visually compelling experiences that bring ideas and identities to life.</p>
+  </section>
+  <h1 class="works-title">Selected Works</h1>
+  <!-- Each project: --span = columns out of 12, --ratio = thumbnail shape.
+       Mix wide and tall tiles to keep the rhythm uneven. Thumbnails animate (work-anim.js). -->
+  <div class="works-grid">
+    <a class="thumb" href="asl-handbook.html" style="--span:12; --ratio:3/1; --thumb-bg:#fff">
+      <div class="thumb-media" data-anim="pan">
+        <img class="pan-strip" src="assets/asl-handbook-strip.jpg?v=3" width="7560" height="720" decoding="async"
+             alt="ASL Alphabet Handbook fold-out: each letter A to Z shown as a hand sign with a reason to learn ASL">
+      </div>
+      <div class="thumb-info">
+        <p class="thumb-name">ASL Alphabet Handbook</p>
+        <p class="thumb-desc">Accordion handbook and web app for the American Sign Language alphabet</p>
+      </div>
+    </a>
+    <a class="thumb" href="year-of-the-rabbit.html" style="--span:12">
+      <div class="thumb-pair on-pink">
+        <div class="thumb-media" style="--ratio:16/9; --thumb-bg:transparent">
+          <img src="assets/work/rabbit-thumb.png" width="2160" height="1350" decoding="async" alt="Year of the Rabbit wordmark in pink with three hopping rabbits">
+        </div>
+        <div class="thumb-media" data-anim="fade" style="--ratio:8/9; --thumb-bg:transparent">
+          <div class="float">
+            <img src="assets/work/rabbit-preview-cover.webp" width="1000" height="1125" decoding="async" alt="Pieces shown one after another: exhibition guide, postcards, bookmarks, wall labels, and the website on a laptop and phones">
+            <img src="assets/work/rabbit-preview-guide.webp" width="1000" height="1125" decoding="async" alt="">
+            <img src="assets/work/rabbit-preview-postcards.webp" width="1000" height="1125" decoding="async" alt="">
+            <img src="assets/work/rabbit-preview-website.webp" width="1000" height="1125" decoding="async" alt="">
+            <img src="assets/work/rabbit-preview-bookmarks.webp" width="1000" height="1125" decoding="async" alt="">
+            <img src="assets/work/rabbit-preview-map.webp" width="1000" height="1125" decoding="async" alt="">
+            <img src="assets/work/rabbit-preview-labels.webp" width="1000" height="1125" decoding="async" alt="">
+            <img src="assets/work/rabbit-preview-mobile.webp" width="1000" height="1125" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="thumb-info">
+        <p class="thumb-name">Year of the Rabbit</p>
+        <p class="thumb-desc">Exhibition identity, website and print</p>
+      </div>
+    </a>
+    <a class="thumb" href="poor-image.html" style="--span:12">
+      <div class="thumb-pair on-lime">
+        <div class="thumb-media" style="--ratio:16/9; --thumb-bg:transparent">
+          <img src="assets/work/poor-title.webp?v=3" width="2000" height="1125" loading="lazy" decoding="async" alt="In Defense of the Poor Image in black pixel lettering, with three images from the booklet">
+        </div>
+        <div class="thumb-media" data-anim="fade" style="--ratio:8/9; --thumb-bg:transparent">
+          <div class="float">
+            <img src="assets/work/poor-preview-opening.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="Pieces shown one after another: booklet cover and spreads, and the website on a laptop and phones">
+            <img src="assets/work/poor-preview-website.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/poor-preview-text.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/poor-preview-mobile.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/poor-preview-cover.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="thumb-info">
+        <p class="thumb-name">In Defense of the Poor Image</p>
+        <p class="thumb-desc">Booklet and website</p>
+      </div>
+    </a>
+    <a class="thumb" href="brick.html" style="--span:12">
+      <div class="thumb-pair on-sky">
+        <div class="thumb-media" style="--ratio:16/9; --thumb-bg:transparent">
+          <img class="ink" src="assets/work/brick-title.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="make your time tangible. in hand-drawn lettering">
+          <img src="assets/work/brick-cranes.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Three pink paper cranes">
+        </div>
+        <div class="thumb-media" data-anim="fade" style="--ratio:8/9; --thumb-bg:transparent">
+          <div class="float">
+            <img src="assets/work/brick-preview-box.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="Pieces shown one after another: card box, craft cards, origami kit and paper, postcards and motion piece">
+            <img src="assets/work/brick-preview-cards.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/brick-preview-kit.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/brick-preview-paper.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/brick-preview-postcards.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/brick-preview-motion.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="thumb-info">
+        <p class="thumb-name">Brick</p>
+        <p class="thumb-desc">Campaign with print and motion</p>
+      </div>
+    </a>
+    <a class="thumb" href="globe-type.html" style="--span:12">
+      <div class="thumb-pair on-grey">
+        <div class="thumb-media" data-anim="globe" role="img" aria-label="GLOBE TYPE spelled with the typeface, changing palette" style="--ratio:16/9; --thumb-bg:transparent">
+          <div class="globe-letters" data-word="GLOBETYPE" aria-hidden="true"></div>
+        </div>
+        <div class="thumb-media" data-anim="fade" style="--ratio:8/9; --thumb-bg:transparent">
+          <div class="float">
+            <img src="assets/work/globe-preview-board.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="Pieces shown one after another: printed specimen board, and the typing website on a laptop and phones">
+            <img src="assets/work/globe-preview-website.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/work/globe-preview-mobile.webp" width="1000" height="1125" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="thumb-info">
+        <p class="thumb-name">Globe Type</p>
+        <p class="thumb-desc">Modular typeface and typing website</p>
+      </div>
+    </a>
+  </div>
+</main>
+<script src="nav.js?v=5"></script>
+<script src="reveal.js?v=2"></script>
+<script type="module" src="logo3d.js?v=9"></script>
+<script type="module" src="work-anim.js?v=9"></script>
+</body>
+</html>

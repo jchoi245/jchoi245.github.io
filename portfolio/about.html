@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Jaclyn Choi</title>
+<meta name="description" content="Jaclyn Choi, a designer focused on UI/UX and branding.">
+<link rel="stylesheet" href="https://use.typekit.net/skp0qpv.css?v=2">
+<link rel="stylesheet" href="styles.css?v=85">
+<script>
+  // apply a saved light/dark choice before the page draws (no flash)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo3d" href="index.html" aria-label="Jaclyn Choi, home">
+    <canvas aria-hidden="true"></canvas>
+    <span class="logo3d-fallback" aria-hidden="true">jc</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html">Work</a><br>
+    <a href="about.html" aria-current="page">About</a><br>
+    <a href="resume.html">Resume</a>
+  </nav>
+  <p class="site-contact">For inquiries<br><a href="mailto:yeondollchoi123@gmail.com">yeondollchoi123@gmail.com</a></p>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main class="about">
+  <figure class="about-photo"><img src="assets/work/about-portrait.jpg" width="1400" height="1750" decoding="async" alt="Jaclyn Choi on a beach at dusk"></figure>
+  <div class="about-text">
+    <h1 class="case-title">About</h1>
+    <p>I study graphic design at Rhode Island School of Design, class of 2028. My projects include websites, apps, identities, print and type.</p>
+    <p>Outside class, I design for small businesses in Las Vegas, lay out spreads for XO Magazine and make posters for Artchive, both at RISD. Before college, I taught drawing and painting as an assistant art teacher.</p>
+    <dl class="info-facts">
+      <div><dt>Focus</dt><dd>UI/UX, branding</dd></div>
+      <div><dt>Based in</dt><dd>Providence, RI</dd></div>
+      <div><dt>Languages</dt><dd>English, Korean</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Illustrator, Photoshop, InDesign</dd></div>
+    </dl>
+  </div>
+</main>
+
+
+<script src="nav.js?v=5"></script>
+<script type="module" src="logo3d.js?v=9"></script>
+</body>
+</html>

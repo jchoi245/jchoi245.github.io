@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globe Type — Jaclyn Choi</title>
+<meta name="description" content="Jaclyn Choi, product and visual designer at RISD: interfaces, identities and type.">
+<link rel="stylesheet" href="https://use.typekit.net/skp0qpv.css?v=2">
+<link rel="stylesheet" href="styles.css?v=85">
+<link rel="stylesheet" href="star-header.css?v=5">
+<style>
+  /* the board: one big view across the full width */
+  .gt-board { margin: 0; }
+  .gt-board img { border-radius: 0; }
+</style>
+<script>
+  // apply a saved light/dark choice before the page draws (no flash)
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="star-header">
+  <a class="logo3d" href="index.html" aria-label="Jaclyn Choi, home">
+    <canvas aria-hidden="true"></canvas>
+    <span class="logo3d-fallback" aria-hidden="true">jc</span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu">
+      <img src="assets/star.svg" width="48.7814" height="48.7814" alt="">
+    </button>
+    <span class="nav-star left" aria-hidden="true"><img src="assets/star-small.svg" width="19.2311" height="19.2311" alt=""></span>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Work</a>
+      <a href="resume.html">Resume</a>
+      <a href="about.html">About</a>
+    </div>
+    <span class="nav-star right" aria-hidden="true"><img src="assets/star-small.svg" width="19.2311" height="19.2311" alt=""></span>
+  </nav>
+  <p class="page-label">Work</p>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main class="case">
+  <h1 class="case-title">Globe Type</h1>
+
+  <section class="info" aria-label="Project overview">
+    <div class="info-text">
+      <p>A modular Latin typeface that uses a globe&rsquo;s lines of latitude and longitude as its grid. The 26 letters are made by filling cells of the grid.</p>
+      <p>The project consists of a printed specimen board and a website for typing with the typeface.</p>
+      <div class="case-actions"><a class="case-link" href="globe-type/index.html">Type with it</a></div>
+    </div>
+    <dl class="info-facts">
+      <div><dt>Role</dt><dd>Type design, web design and front end</dd></div>
+      <div><dt>Year</dt><dd>2025&ndash;2026</dd></div>
+      <div><dt>Format</dt><dd>Printed specimen board, website</dd></div>
+    </dl>
+  </section>
+
+  <!-- the original bristol board, one big view (Past Projects RISD/Year 2/bristolboard.pdf, page 1, trimmed to the page).
+       The system, letter G and name sections were removed on Dec 15; the earlier page is in ~/portfolio-backups/2026-12-15-before-pdf-update/ -->
+  <figure class="fig gt-board">
+    <img src="assets/globe-type/bristol-board.jpg" width="2400" height="3032" decoding="async"
+         alt="Specimen board: all 26 Globe Type letters drawn on globes in blue, yellow, red, orange and green, an empty globe, punctuation, and the name Jaclyn Choi set in the typeface">
+    <figcaption class="cap">Specimen board</figcaption>
+  </figure>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Typing website</h2></div>
+    <div class="sec-body">
+      <p>The website sets any text in Globe Type. It has three colour palettes, a grid that can be shown or hidden, and adjustable letter size.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Typing website">
+    <div class="sec-full">
+      <figure class="fig"><img src="assets/work/play-globe.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Globe Type website: palette, grid and size controls above the words Try Globe Type set in the typeface"></figure>
+    </div>
+  </section>
+
+  <a class="case-next" href="asl-handbook.html"><span>Next project</span><strong>ASL Alphabet Handbook</strong></a>
+
+</main>
+
+
+<script src="nav.js?v=5"></script>
+<script src="reveal.js?v=2"></script>
+<script src="star-nav.js?v=1"></script>
+<script type="module" src="logo3d.js?v=9"></script>
+<script>
+  // respect "reduce motion": don't autoplay the recording
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
+</script>
+</body>
+</html>
