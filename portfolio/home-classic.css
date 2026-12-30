@@ -302,7 +302,6 @@ a.thumb:focus-visible .thumb-name { color: var(--orange); }
 .more-grid a.thumb:focus-visible .thumb-info .thumb-name { color: var(--orange); }
 @media (min-width: 681px) {
   .works-grid.more-grid { row-gap: 48px; }
-  .row-tall .thumb-media { aspect-ratio: auto; height: 40cqw; }   /* the wide and narrow tile share one height */
 }
 
 /* ===== Phones ===== */
