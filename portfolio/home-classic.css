@@ -179,7 +179,7 @@ img { display: block; }
 a.thumb:focus-visible { outline: none; }
 a.thumb:focus-visible .thumb-media { outline: 1px solid var(--fg); outline-offset: 4px; }
 
-.thumb-name {
+.thumb-kind {
   margin: 12px 0 0;
   font-weight: 500;
   font-size: clamp(13px, 1vw, 16px);
@@ -187,7 +187,7 @@ a.thumb:focus-visible .thumb-media { outline: 1px solid var(--fg); outline-offse
   letter-spacing: -.01em;
   color: var(--muted);
 }
-.thumb-desc {
+.thumb-name {
   max-width: 26em;
   margin: 2px 0 0;
   font-weight: 500;
@@ -197,8 +197,8 @@ a.thumb:focus-visible .thumb-media { outline: 1px solid var(--fg); outline-offse
   color: var(--fg);
   transition: color .25s ease;
 }
-a.thumb:hover .thumb-desc,
-a.thumb:focus-visible .thumb-desc { color: var(--orange); }
+a.thumb:hover .thumb-name,
+a.thumb:focus-visible .thumb-name { color: var(--orange); }
 
 /* Globe Type: GLOBE over TYPE in globe letters, five to a row */
 .globe-letters {
@@ -287,19 +287,19 @@ a.thumb:focus-visible .thumb-desc { color: var(--orange); }
   }
   a.thumb:hover .thumb-info,
   a.thumb:focus-visible .thumb-info { opacity: 1; }
-  .thumb-info .thumb-name { margin-top: 0; color: rgba(255, 255, 255, .78); }
-  a.thumb .thumb-info .thumb-desc,
-  a.thumb:hover .thumb-info .thumb-desc { color: #fff; }
+  .thumb-info .thumb-kind { margin-top: 0; color: rgba(255, 255, 255, .78); }
+  a.thumb .thumb-info .thumb-name,
+  a.thumb:hover .thumb-info .thumb-name { color: #fff; }
 }
 
 /* More Works: smaller tiles, captions always below the image */
 .more-title { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--line); }
 .more-grid .thumb-info { position: static; display: block; padding: 0; background: none; opacity: 1; }
-.more-grid .thumb-info .thumb-name { margin-top: 12px; color: var(--muted); }
-.more-grid .thumb .thumb-info .thumb-desc { color: var(--fg); }
+.more-grid .thumb-info .thumb-kind { margin-top: 12px; color: var(--muted); }
+.more-grid .thumb .thumb-info .thumb-name { color: var(--fg); }
 .more-grid img.cover { object-position: top; }
-.more-grid a.thumb:hover .thumb-info .thumb-desc,
-.more-grid a.thumb:focus-visible .thumb-info .thumb-desc { color: var(--orange); }
+.more-grid a.thumb:hover .thumb-info .thumb-name,
+.more-grid a.thumb:focus-visible .thumb-info .thumb-name { color: var(--orange); }
 @media (min-width: 681px) {
   .works-grid.more-grid { row-gap: 48px; }
   .row-tall .thumb-media { aspect-ratio: auto; height: 40cqw; }   /* the wide and narrow tile share one height */
