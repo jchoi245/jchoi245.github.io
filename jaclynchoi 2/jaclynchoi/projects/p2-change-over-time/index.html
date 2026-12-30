@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Christmas Calendar</title>
+    <!-- pixel font from adobe fonts -->
+    <link rel="stylesheet" href="https://use.typekit.net/hjp4upt.css">
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- title and instructions -->
+        <header>
+            <h1>25 days challenge<br>until Christmas</h1>
+        </header>
+
+        <!-- the 25 days get added here in script.js -->
+        <div id="calendar"></div>
+
+        <!-- challenge for the day user click -->
+        <div class="challenge">
+            <h2 id="day">&nbsp;</h2> <!-- blank until a day is clicked -->
+            <button id="done">Mark as done</button>
+            <p id="task">Choose a day and complete the challenge.</p>
+        </div>
+
+        <!-- tree and its buttons -->
+        <div class="right">
+            <!-- p5 puts the canvas in here -->
+            <div id="tree"></div>
+            <div class="tools">
+                <p>Decorate the tree using unlocked ornaments.</p>
+                <button id="clear-tree">Clear</button>
+                <button id="capture-tree">Capture tree</button>
+            </div>
+        </div>
+
+    </div>
+<!-- p5 has to load before my script -->
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.0/lib/p5.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

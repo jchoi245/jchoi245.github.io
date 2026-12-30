@@ -1,0 +1,54 @@
+body {
+  
+    font-family: Helvetica, sans-serif;
+    font-size: 15px;
+    color: black;
+    background-color: rgb(255, 255, 255);
+    padding: 40px;
+}
+.page {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 50px;
+    margin-bottom: 40px;
+}
+
+p {
+    line-height: 1.5;
+    margin-bottom: 30px; 
+}
+
+em {
+
+    font-style: italic;
+    color: rgb(255, 0, 174);
+    
+}
+
+b {
+
+font-family: Space Grotesk, sans-serif;
+    font-weight: bold;
+    color: rgb(132, 0, 255);
+    
+}
+
+
+a {
+   color: rgb(0, 194, 172);
+    font-size: 15px;
+}
+
+a:hover {
+    color: rgb(255, 0, 174);
+}
+.arrows {
+    display: flex;
+    justify-content: space-between;
+    margin-top: px;
+    color: rgb(0, 194, 172);
+}

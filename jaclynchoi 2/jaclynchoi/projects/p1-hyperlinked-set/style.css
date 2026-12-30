@@ -1,0 +1,1017 @@
+/* Fade softly from one page to the next (in browsers that support it) */
+@view-transition {
+  navigation: auto;
+}
+
+/* ==========================================================
+   BASICS
+   ========================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #f268a0;
+}
+
+body {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: #0a0a0a;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: block;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   THE STAGE
+   Everything is placed on a 1512 x 982 stage.
+   script.js scales the stage to fit the window.
+   ========================================================== */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1512px;
+  height: 982px;
+  transform-origin: 0 0;
+}
+
+/* Each page has one screen that fills the stage */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+
+/* ==========================================================
+   PAGE COLORS
+   Every page has its own background color.
+   The class name is on each page's <body> tag.
+   ========================================================== */
+.start        { background: #f268a0; } /* pink */
+.bag-airpods  { background: #ff7f50; } /* coral */
+.airpods      { background: #4f9dde; } /* blue */
+.bag-planner  { background: #9b7bea; } /* violet */
+.planner      { background: #e8a317; } /* mustard */
+.bag-pouch    { background: #3fb68b; } /* green */
+.pouch        { background: #c780e8; } /* orchid */
+.bag-wallet   { background: #f08a24; } /* orange */
+.wallet       { background: #6f9f58; } /* moss */
+.bag-receipts { background: #3eb6c4; } /* teal */
+.receipts     { background: #d65a5a; } /* red */
+.bag-pen      { background: #7a8cf0; } /* periwinkle */
+.pen          { background: #f2b33d; } /* gold */
+.credits      { background: #8fbf3a; } /* lime */
+
+
+/* ==========================================================
+   TEXT THAT REPEATS ON MANY SCREENS
+   ========================================================== */
+.title {
+  position: absolute;
+  left: 37px;
+  top: 68px;
+  transform: rotate(5deg);
+  font: 700 76px/0.96 'Arimo', sans-serif;
+  letter-spacing: -4.56px;
+  white-space: nowrap;
+}
+
+.small-text {
+  font: 400 30px/normal 'VT323', monospace;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The "!wrong item!" note in the bottom left corner */
+.callout {
+  position: absolute;
+  left: 33px;
+  top: 839px;
+  transform: rotate(4deg);
+}
+
+.callout-big {
+  font: 400 58px/1.05 'Covered By Your Grace', cursive;
+  color: white;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+/* "item 1 grabbed: airpods" under the note */
+.callout .small-text {
+  font-size: 36px;
+}
+
+/* Links have no underline or blue color unless we add them */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Underlined links like "go back to bag" */
+.link {
+  position: absolute;
+  font: 400 30px/normal 'VT323', monospace;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  white-space: nowrap;
+  transition: translate 0.2s ease-out;
+}
+
+.link:hover {
+  translate: 4px 0;
+}
+
+/* "go back to bag" is bigger than the other links */
+.back-to-bag {
+  font-size: 42px;
+  letter-spacing: 0.8px;
+}
+
+.back-to-bag:hover {
+  translate: -4px 0;
+}
+
+.link:active {
+  scale: 0.95;
+}
+
+
+/* ==========================================================
+   START SCREEN
+   ========================================================== */
+#hero-title {
+  position: absolute;
+  left: 42px;
+  top: 146px;
+  transform: rotate(7deg);
+  font: 700 200px/0.96 'Arimo', sans-serif;
+  letter-spacing: -12px;
+  white-space: nowrap;
+}
+
+#hero-bag {
+  position: absolute;
+  left: -25.4px;
+  top: 100.8px;
+  width: 1556px;
+  height: 1043.9px;
+  max-width: none;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* An invisible link sitting on top of the bag picture */
+#hero-bag-button {
+  position: absolute;
+  z-index: 1;
+  left: 487px;
+  top: 160px;
+  width: 546px;
+  height: 822px;
+}
+
+#click-bag-text {
+  position: absolute;
+  left: 996px;
+  top: 775px;
+  transform: rotate(-20.62deg);
+  font: 100 64px/normal 'Archivo', sans-serif;
+  letter-spacing: -1.92px;
+  color: white;
+  white-space: nowrap;
+}
+
+#hero-instructions {
+  position: absolute;
+  left: 82px;
+  top: 877px;
+  transform: rotate(4deg);
+  font-size: 32px;
+  letter-spacing: 1.6px;
+}
+
+
+/* ==========================================================
+   INSIDE THE BAG
+   ========================================================== */
+#open-bag {
+  position: absolute;
+  left: 282px;
+  top: 129px;
+  width: 903px;
+  height: 825px;
+  opacity: 0.63;
+  mix-blend-mode: multiply;
+}
+
+/* An invisible oval. Moving the mouse over it shakes the bag. */
+#rummage-area {
+  position: absolute;
+  left: 303px;
+  top: 131px;
+  width: 860px;
+  height: 820px;
+  border-radius: 50%;
+}
+
+.item {
+  position: absolute;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(4px 4px 2px rgba(0, 0, 0, 0.25));
+  transition: scale 0.25s ease-out, translate 0.3s ease-out, opacity 0.3s;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.less-faded {
+  opacity: 0.57;
+}
+
+/* The items overlap. Only the one you can click should catch the mouse,
+   so the others let clicks pass straight through them. */
+.item {
+  pointer-events: none;
+}
+
+/* The one item you can click right now */
+.item.target {
+  opacity: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#receipts-item {
+  left: 609px;
+  top: 610px;
+  width: 107px;
+  height: 134px;
+}
+
+#pen-item {
+  left: 682.85px;
+  top: 474.2px;
+  width: 82px;
+  height: 195px;
+  transform: rotate(20.73deg);
+}
+
+#pen-item img {
+  opacity: 0.91;
+}
+
+#planner-item {
+  left: 509.7px;
+  top: 343.7px;
+  width: 286.1px;
+  height: 286.1px;
+  transform: rotate(-12.04deg);
+  filter: drop-shadow(4px 4px 2px rgba(0, 0, 0, 0.5));
+}
+
+#airpods-item {
+  left: 725.29px;
+  top: 324.85px;
+  width: 178px;
+  height: 212px;
+  transform: rotate(13.51deg);
+}
+
+#wallet-item {
+  left: 507px;
+  top: 509px;
+  width: 227px;
+  height: 192px;
+  transform: rotate(-13.08deg);
+}
+
+#pouch-item {
+  left: 663px;
+  top: 503px;
+  width: 229px;
+  height: 223px;
+}
+
+#pouch-item img {
+  opacity: 0.79;
+}
+
+
+/* ==========================================================
+   AIRPODS PAGE
+   ========================================================== */
+.cover {
+  position: absolute;
+  top: 324px;
+  width: 358px;
+  height: 339px;
+  transition: translate 0.3s ease, rotate 0.3s ease, box-shadow 0.3s;
+}
+
+.cover:hover {
+  translate: 0 -10px;
+  rotate: -1.5deg;
+  box-shadow: 6px 12px 0 rgba(0, 0, 0, 0.18);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover.playing {
+  box-shadow: 6px 12px 0 rgba(0, 0, 0, 0.18);
+}
+
+.cover.playing img {
+  animation: groove 0.9s ease-in-out infinite;
+}
+
+#cover-dean { left: 119px; }
+#cover-billie { left: 577px; }
+#cover-sza { left: 1035px; }
+
+.play {
+  position: absolute;
+  top: 687px;
+  width: 49px;
+  height: 59px;
+  transition: scale 0.25s ease;
+}
+
+.play:hover {
+  scale: 1.2;
+}
+
+.play img {
+  position: absolute;
+  left: 5.08px;
+  top: 11.1px;
+  width: 51.1px;
+  height: 36.75px;
+  transform: rotate(90deg);
+}
+
+/* Two bars made from a left and a right border */
+.pause {
+  display: none;
+  width: 38px;
+  height: 46px;
+  margin: 6px auto 0;
+  border-left: 13px solid #0a0a0a;
+  border-right: 13px solid #0a0a0a;
+}
+
+.play.playing img {
+  display: none;
+}
+
+.play.playing .pause {
+  display: block;
+}
+
+#play-dean { left: 273px; }
+#play-billie { left: 731px; }
+#play-sza { left: 1189px; }
+
+.song-name {
+  position: absolute;
+  top: 756px;
+  width: 358px;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+#name-dean { left: 119px; }
+#name-billie { left: 577px; }
+#name-sza { left: 1035px; }
+
+#back-airpods {
+  left: 1190px;
+  top: 215px;
+  transform: rotate(-13.03deg);
+}
+
+
+/* ==========================================================
+   PLANNER PAGE
+   ========================================================== */
+#planner-big {
+  position: absolute;
+  left: 516px;
+  top: 273px;
+  width: 480px;
+  height: 480px;
+  cursor: pointer;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(4px 4px 2px rgba(0, 0, 0, 0.5));
+}
+
+#planner-big img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* When the notebook is open, the cover picture is hidden */
+#planner-big.open img {
+  visibility: hidden;
+}
+
+/* The right page sits exactly where the closed notebook was */
+#todo-page {
+  display: none;
+  position: absolute;
+  left: 620px;
+  top: 324px;
+  width: 271px;
+  height: 377px;
+  padding: 18px 22px;
+  background: white;
+  border-left: 2px solid #0a0a0a;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.35);
+  font-family: 'Covered By Your Grace', cursive;
+}
+
+/* The left page swings open from the middle of the notebook */
+#left-page {
+  display: none;
+  position: absolute;
+  left: 349px;
+  top: 324px;
+  width: 271px;
+  height: 377px;
+  background: white;
+  border-radius: 8px 0 0 8px;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transform-origin: right center;
+}
+
+#todo-page.showing {
+  display: block;
+}
+
+#left-page.showing {
+  display: block;
+  animation: open-cover 0.5s ease-out;
+}
+
+#todo-page h2 {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+#todo-page p {
+  height: 52px;
+  padding-top: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* Clicking the words ticks the box too */
+#todo-page label {
+  font-size: 28px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#todo-page input {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+  accent-color: #0a0a0a;
+  cursor: pointer;
+}
+
+/* The hint turns black while the white pages are open */
+#planner-hint.dark {
+  color: #0a0a0a;
+}
+
+#planner-hint {
+  position: absolute;
+  left: 519px;
+  top: 691px;
+  transform: rotate(8deg);
+  font: 300 40px/normal 'Archivo', sans-serif;
+  letter-spacing: -1.2px;
+  color: white;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+#back-planner {
+  left: 995px;
+  top: 496px;
+  transform: rotate(-31.14deg);
+}
+
+
+/* ==========================================================
+   THINGS THAT LIFT WHEN YOU HOVER THEM
+   ========================================================== */
+.pouch-thing,
+.strip,
+.receipt {
+  position: absolute;
+  transition: translate 0.3s ease, rotate 0.3s ease, box-shadow 0.3s;
+}
+
+.pouch-thing:hover,
+.strip:hover,
+.receipt:hover {
+  translate: 0 -10px;
+  rotate: -1.5deg;
+}
+
+.strip:hover,
+.receipt:hover {
+  box-shadow: 6px 12px 0 rgba(0, 0, 0, 0.18);
+}
+
+
+/* ==========================================================
+   POUCH PAGE
+   ========================================================== */
+.pouch-thing {
+  mix-blend-mode: multiply;
+}
+
+#pouch-clip { left: 420px; top: 330px; width: 150px; height: 150px; }
+#pouch-cream { left: 620px; top: 260px; width: 150px; height: 190px; }
+#pouch-mirror { left: 600px; top: 490px; width: 150px; height: 150px; }
+#pouch-balm { left: 400px; top: 520px; width: 150px; height: 180px; }
+#pouch-tissues { left: 800px; top: 470px; width: 150px; height: 90px; }
+
+#tooltip {
+  position: absolute;
+  left: 1010px;
+  top: 380px;
+  background: white;
+  border: 1px solid black;
+  padding: 12px 16px;
+  font-size: 22px;
+  letter-spacing: 0.44px;
+}
+
+#tooltip-arrow {
+  position: absolute;
+  left: 955px;
+  top: 405px;
+  width: 60px;
+  height: 70px;
+}
+
+#back-pouch {
+  left: 853px;
+  top: 624px;
+  transform: rotate(-24.12deg);
+}
+
+
+/* ==========================================================
+   WALLET PAGE
+   ========================================================== */
+#strip-1 { left: 431px; top: 260px; width: 140px; height: 430px; }
+#strip-2 { left: 601px; top: 260px; width: 140px; height: 430px; }
+#strip-3 { left: 771px; top: 260px; width: 140px; height: 430px; }
+#strip-4 { left: 941px; top: 260px; width: 140px; height: 430px; }
+
+/* Each strip is white paper with the photos on top and a caption underneath */
+.strip {
+  background: white;
+}
+
+.strip img {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 124px;
+  height: 388px;
+}
+
+.strip p {
+  position: absolute;
+  left: 0;
+  bottom: 7px;
+  width: 100%;
+  font: 400 15px/1 'VT323', monospace;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#back-wallet {
+  left: 135px;
+  top: 616px;
+  transform: rotate(37.71deg);
+}
+
+
+/* ==========================================================
+   RECEIPTS PAGE
+   ========================================================== */
+.receipt {
+  width: 140px;
+  height: 430px;
+  padding: 18px 10px;
+  background: white;
+  border: 1.5px solid #0a0a0a;
+  font: 400 18px/1.5 'VT323', monospace;
+  text-transform: uppercase;
+}
+
+.store {
+  font-size: 22px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.date {
+  margin: 6px 0 22px;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* The item on the left, the price on the right */
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.total {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed #0a0a0a;
+  font-size: 21px;
+}
+
+.thanks {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.barcode {
+  margin-top: 16px;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#receipt-1 { left: 442px; top: 256px; transform: rotate(-3deg); }
+#receipt-2 { left: 593px; top: 262px; transform: rotate(2deg); }
+#receipt-3 { left: 786px; top: 254px; transform: rotate(-4deg); }
+#receipt-4 { left: 930px; top: 263px; transform: rotate(3deg); }
+
+#back-receipts {
+  left: 1135px;
+  top: 474px;
+  transform: rotate(-35.07deg);
+}
+
+
+/* ==========================================================
+   FOUND THE PEN
+   ========================================================== */
+#page-pen .callout {
+  top: 835px;
+}
+
+#found-headline {
+  position: absolute;
+  left: 208px;
+  top: 387px;
+  transform: rotate(5deg);
+  font: 700 170px/0.9 'Arimo', sans-serif;
+  letter-spacing: -10.2px;
+  white-space: nowrap;
+}
+
+#found-pen {
+  position: absolute;
+  left: 601px;
+  top: 254px;
+  width: 311.6px;
+  height: 741px;
+  transform: rotate(103.27deg);
+  mix-blend-mode: multiply;
+  filter: drop-shadow(7.6px 7.6px 3.8px rgba(0, 0, 0, 0.25));
+}
+
+#found-pen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.91;
+}
+
+#explore-again {
+  left: 1257px;
+  top: 889px;
+}
+
+
+/* ==========================================================
+   CREDITS
+   ========================================================== */
+/* The "credits" link in the top right corner of the start and found pages */
+#credits-link {
+  right: 40px;
+  top: 40px;
+  z-index: 2;
+}
+
+#credits-link:hover {
+  translate: 0 -3px;
+}
+
+#credits-heading {
+  position: absolute;
+  left: 520px;
+  top: 90px;
+  transform: rotate(-4deg);
+  font: 400 120px/1 'Covered By Your Grace', cursive;
+  color: white;
+}
+
+#credits-list {
+  position: absolute;
+  left: 530px;
+  top: 250px;
+  width: 620px;
+  font: 400 26px/1.35 'VT323', monospace;
+  text-transform: uppercase;
+}
+
+#credits-list h2 {
+  margin: 26px 0 4px;
+  font: 400 44px/1 'Covered By Your Grace', cursive;
+  text-transform: none;
+  color: white;
+}
+
+#credits-list h2:first-child {
+  margin-top: 0;
+}
+
+.credit-link {
+  text-decoration: underline;
+}
+
+.credit-link:hover {
+  color: white;
+}
+
+#back-to-start {
+  left: 1240px;
+  top: 889px;
+}
+
+
+/* ==========================================================
+   PROGRESS BAR
+   ========================================================== */
+#progress-bar {
+  position: absolute;
+  left: 576px;
+  top: 942px;
+  width: 360px;
+  height: 20px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+  transition: opacity 0.3s;
+}
+
+/* Each segment is a link. The bar you see is its thick bottom border;
+   the space above it makes it easier to hover. */
+.segment {
+  display: block;
+  position: relative;
+  flex: 1;
+  height: 20px;
+  border-bottom: 8px solid rgba(10, 10, 10, 0.18);
+  transition: border-color 0.3s;
+}
+
+.segment.done {
+  border-bottom-color: #0a0a0a;
+}
+
+.segment:hover {
+  border-bottom-color: white;
+}
+
+/* The name that shows above a segment when you hover it */
+.segment-name {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  font: 400 22px/1 'VT323', monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.segment:hover .segment-name {
+  display: block;
+}
+
+
+/* ==========================================================
+   ANIMATIONS
+   @keyframes describes a movement. "animation" plays it.
+   ========================================================== */
+
+/* Things rise into place when a screen opens,
+   each one a little later than the one before it. */
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; }
+}
+
+.rise {
+  animation: rise 0.6s ease-out backwards;
+}
+
+.rise:nth-child(2) { animation-delay: 0.07s; }
+.rise:nth-child(3) { animation-delay: 0.14s; }
+.rise:nth-child(4) { animation-delay: 0.21s; }
+.rise:nth-child(5) { animation-delay: 0.28s; }
+.rise:nth-child(6) { animation-delay: 0.35s; }
+.rise:nth-child(7) { animation-delay: 0.42s; }
+
+/* "!wrong item!" shakes side to side once */
+@keyframes buzz {
+  20% { translate: -7px 0; }
+  40% { translate: 6px 0; }
+  60% { translate: -4px 0; }
+  80% { translate: 2px 0; }
+}
+
+.callout {
+  animation: buzz 0.45s ease-in-out 0.55s;
+}
+
+/* Bobbing up and down */
+@keyframes bob {
+  50% { translate: 0 -10px; }
+}
+
+#click-bag-text {
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+#tooltip {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+/* The arrow points at the tooltip */
+@keyframes point {
+  50% { translate: 6px -7px; }
+}
+
+#tooltip-arrow {
+  animation: point 1.2s ease-in-out infinite;
+}
+
+/* Small fast shake while the mouse moves over a bag */
+@keyframes jitter {
+  25% { translate: 2px -2px; }
+  50% { translate: -2px 2px; }
+  75% { translate: 1px 2px; }
+}
+
+#hero.shaking #hero-bag {
+  animation: jitter 0.16s linear infinite;
+}
+
+#bag.shaking #open-bag {
+  animation: jitter 0.14s linear infinite;
+}
+
+#bag.shaking .item {
+  animation: jitter 0.12s linear infinite;
+}
+
+/* Big shake when the start bag is clicked */
+@keyframes big-shake {
+  15% { translate: -10px 3px; rotate: -1.5deg; }
+  35% { translate: 9px -3px; rotate: 1.5deg; }
+  55% { translate: -6px 2px; rotate: -1deg; }
+  75% { translate: 4px -1px; rotate: 0.5deg; }
+}
+
+#hero-bag-button.clicked ~ #hero-bag {
+  animation: big-shake 0.38s ease-in-out;
+}
+
+/* The item you can click wiggles now and then */
+@keyframes nudge {
+  78% { rotate: 0deg; }
+  82% { rotate: -5deg; }
+  86% { rotate: 5deg; }
+  90% { rotate: -3deg; }
+  94% { rotate: 1.5deg; }
+}
+
+#bag .item.target {
+  animation: nudge 2.6s ease-in-out 1s infinite;
+}
+
+/* It wobbles when you hover it */
+@keyframes wobble {
+  25% { rotate: -4deg; }
+  75% { rotate: 4deg; }
+}
+
+#bag .item.target:hover {
+  scale: 1.1;
+  animation: wobble 0.45s ease-in-out infinite;
+}
+
+/* It jumps up when you pick it */
+#bag .item.target.clicked {
+  animation: none;
+  scale: 1.3;
+  translate: 0 -40px;
+}
+
+/* The album cover moves while its song plays */
+@keyframes groove {
+  50% { scale: 1.03; rotate: 1deg; }
+}
+
+/* The notebook cover swings over to the left */
+@keyframes open-cover {
+  from { transform: perspective(1200px) rotateY(150deg); }
+}
+
+/* "you've found it!" pops in, then the pen floats */
+@keyframes pop {
+  from { scale: 0.4; opacity: 0; }
+}
+
+#found-headline {
+  animation: pop 0.8s ease-out 0.25s backwards;
+}
+
+@keyframes float {
+  50% { translate: 0 -12px; rotate: 1.5deg; }
+}
+
+#found-pen {
+  animation: float 3s ease-in-out 1s infinite;
+}
+
+/* People who turn on "reduce motion" on their computer see no animation */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

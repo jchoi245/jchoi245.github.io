@@ -1,0 +1,307 @@
+/* ---------- colors and fonts ---------- */
+
+body {
+    margin: 0;
+    background: #e4eaff;
+    color: #23236b;
+    font-family: futura, sans-serif;
+}
+
+button {
+    font-family: futura, sans-serif;
+}
+
+/* pixel font for the titles and numbers */
+h1, h2, .tile {
+    font-family: "pf-pixelscript", cursive;
+    font-weight: 400;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* ---------- page layout ---------- */
+
+/*  calendar on the left tree on the right */
+.page {
+    min-height: 100vh;
+    max-width: 190vh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto 1fr;
+    padding: 2vh 4vw;
+    gap: 3vh 4vw;
+    box-sizing: border-box;
+
+    /* where each section goes */
+    grid-template-areas:
+        "title right"
+        "calendar right"
+        "challenge right";
+}
+
+.right {
+    grid-area: right;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1vh;
+}
+
+
+/* ---------- title ---------- */
+
+header {
+    grid-area: title;
+    align-self: end;
+}
+
+h1 {
+    font-size: min(3.3vw, 6vh);
+    margin: 0;
+    line-height: 1.2;
+}
+
+
+/* ---------- calendar ---------- */
+
+/* 5 x 5 calendar */
+#calendar {
+    grid-area: calendar;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1vh;
+    max-width: 36vh;
+}
+
+/* day buttons */
+.tile {
+    aspect-ratio: 1 / 1;
+    background: #c92a3e;
+    color: #fff5e1;
+    border: none;
+    border-radius: 25%;
+    font-size: 3.6vh;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    padding: 5px 0 0 0;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.tile:hover {
+    background-color: #e0455a;
+}
+
+/* outline on the day that is clicked */
+.selected {
+    outline: 3px solid #23236b;
+    outline-offset: 3px;
+}
+
+/* when a day is done, hide the number and show the ornament */
+.tile.completed {
+    background-color: rgba(255, 255, 255, 0.6);
+    background-size: auto 80%;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: transparent;
+    transition: background-size 0.2s;
+}
+
+/* ornament gets bigger on hover */
+.tile.completed:hover {
+    background-size: auto 95%;
+}
+
+/* ornament picture for each day */
+.tile:nth-child(1).completed {
+    background-image: url("assets/ornament-01.svg");
+}
+
+.tile:nth-child(2).completed {
+    background-image: url("assets/ornament-02.svg");
+}
+
+.tile:nth-child(3).completed {
+    background-image: url("assets/ornament-03.svg");
+}
+
+.tile:nth-child(4).completed {
+    background-image: url("assets/ornament-04.svg");
+}
+
+.tile:nth-child(5).completed {
+    background-image: url("assets/ornament-05.svg");
+}
+
+.tile:nth-child(6).completed {
+    background-image: url("assets/ornament-06.svg");
+}
+
+.tile:nth-child(7).completed {
+    background-image: url("assets/ornament-07.svg");
+}
+
+.tile:nth-child(8).completed {
+    background-image: url("assets/ornament-08.svg");
+}
+
+.tile:nth-child(9).completed {
+    background-image: url("assets/ornament-09.svg");
+}
+
+.tile:nth-child(10).completed {
+    background-image: url("assets/ornament-10.svg");
+}
+
+.tile:nth-child(11).completed {
+    background-image: url("assets/ornament-11.svg");
+}
+
+.tile:nth-child(12).completed {
+    background-image: url("assets/ornament-12.svg");
+}
+
+.tile:nth-child(13).completed {
+    background-image: url("assets/ornament-13.svg");
+}
+
+.tile:nth-child(14).completed {
+    background-image: url("assets/ornament-14.svg");
+}
+
+.tile:nth-child(15).completed {
+    background-image: url("assets/ornament-15.svg");
+}
+
+.tile:nth-child(16).completed {
+    background-image: url("assets/ornament-16.svg");
+}
+
+.tile:nth-child(17).completed {
+    background-image: url("assets/ornament-17.svg");
+}
+
+.tile:nth-child(18).completed {
+    background-image: url("assets/ornament-18.svg");
+}
+
+.tile:nth-child(19).completed {
+    background-image: url("assets/ornament-19.svg");
+}
+
+.tile:nth-child(20).completed {
+    background-image: url("assets/ornament-20.svg");
+}
+
+.tile:nth-child(21).completed {
+    background-image: url("assets/ornament-21.svg");
+}
+
+.tile:nth-child(22).completed {
+    background-image: url("assets/ornament-22.svg");
+}
+
+.tile:nth-child(23).completed {
+    background-image: url("assets/ornament-23.svg");
+}
+
+.tile:nth-child(24).completed {
+    background-image: url("assets/ornament-24.svg");
+}
+
+.tile:nth-child(25).completed {
+    background-image: url("assets/ornament-25.svg");
+}
+
+
+/* ---------- challenge ---------- */
+
+/* day, button and challenge text */
+.challenge {
+    grid-area: challenge;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+h2 {
+    font-size: min(2.6vw, 4.2vh);
+    line-height: 1.2;
+    width: calc(36vh - 98px); /* so the button ends where the calendar ends */
+    color: #c92a3e;
+    margin: 0;
+}
+
+/* full width so it goes on its own line */
+#task {
+    color: #c92a3e;
+    width: 100%;
+    font-size: 18px;
+}
+
+
+/* ---------- tree ---------- */
+
+/* as tall as the page */
+#tree {
+    width: min(86vh, 52vw);
+}
+
+#tree canvas {
+    width: 100% !important; /* p5 sets its own size, so override it */
+    height: auto !important;
+    display: block;
+    cursor: crosshair;
+}
+
+
+/* ---------- buttons ---------- */
+
+#done {
+    background: #c92a3e;
+    color: #fff5e1;
+    font-size: 12px;
+    width: 90px;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+/* small text and buttons under the tree */
+.tools {
+    width: 100%;
+    display: flex;
+    gap: 24px;
+}
+
+/* pushes the buttons to the right */
+.tools p {
+    font-size: 14px;
+    margin-right: auto;
+}
+
+.tools button {
+    background: none;
+    color: #23236b;
+    font-size: 14px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.tools button:hover {
+    text-decoration: underline;
+}
